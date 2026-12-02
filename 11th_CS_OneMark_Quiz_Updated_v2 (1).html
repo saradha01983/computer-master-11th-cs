@@ -1,0 +1,3924 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11ஆம் வகுப்பு கணினி அறிவியல் — ஒரு மதிப்பெண் வினாடி வினா</title>
+  <style>
+    :root {
+      --bg: #110822;
+      --surface: #1b0f35;
+      --surface-2: #241546;
+      --card: #1d113a;
+      --border: #3d286e;
+      --border-gold: #d9a036;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --purple: #7c3aed;
+      --purple-hover: #6d28d9;
+      --teal: #0d9488;
+      --green: #16a34a;
+      --red: #dc2626;
+      --text: #f8fafc;
+      --muted: #b8a8d8;
+      --ok-bg: rgba(22, 163, 74, 0.2);
+      --no-bg: rgba(220, 38, 38, 0.2);
+    }
+
+    body.light {
+      --bg: #f3f0fa;
+      --surface: #ffffff;
+      --surface-2: #ede8f7;
+      --card: #ffffff;
+      --border: #d4c6ee;
+      --border-gold: #b47812;
+      --gold: #9a6006;
+      --gold-soft: rgba(180, 120, 18, 0.12);
+      --purple: #6d28d9;
+      --purple-hover: #5b21b6;
+      --teal: #0f766e;
+      --green: #15803d;
+      --red: #b91c1c;
+      --text: #160c2e;
+      --muted: #5b4b7a;
+      --ok-bg: #dcfce7;
+      --no-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Noto Sans Tamil", Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 10px 44px;
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 4px 14px;
+    }
+
+    .menu-btn {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-center {
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .brand-title {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-chip {
+      background: var(--surface);
+      border: 1.5px solid var(--border-gold);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      height: 36px;
+      min-width: 38px;
+      padding: 0 11px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-gold);
+    }
+
+    .icon-btn.muted-state {
+      border-color: var(--red);
+      background: rgba(220, 38, 38, 0.14);
+      color: #fca5a5;
+    }
+
+    body.light .icon-btn.muted-state {
+      color: #b91c1c;
+    }
+
+    .icon-btn.active-sound {
+      border-color: var(--green);
+      background: rgba(22, 163, 74, 0.18);
+    }
+
+    /* CARDS & PANELS */
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #24134d 0%, #190d38 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    body.light .hero-banner {
+      background: linear-gradient(135deg, #ebe3fc 0%, #f8f5ff 100%);
+    }
+
+    .hero-banner h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .hero-banner p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .sec-head {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* STUDENT FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--border-gold);
+    }
+
+    .err-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--no-bg);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    body.light .err-banner {
+      color: #991b1b;
+    }
+
+    /* MODE SELECTION */
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-choice {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mode-choice.selected {
+      border-color: var(--border-gold);
+      background: var(--gold-soft);
+    }
+
+    .mode-choice-title {
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .mode-choice-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .quick-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quick-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quick-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 10px;
+    }
+
+    .unit-tile {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+    }
+
+    .unit-tile:hover {
+      border-color: var(--border-gold);
+    }
+
+    /* QUIZ VIEW */
+    .student-score-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stu-badge {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid #10b981;
+      color: #34d399;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    body.light .score-pill {
+      color: #047857;
+    }
+
+    .q-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .nav-sq-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sq-btn {
+      width: 40px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--surface);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sq-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .q-title-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .q-main-count {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .q-sub-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.25s;
+    }
+
+    /* Numbered Pills Strip */
+    .num-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+    }
+
+    .num-circle {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .num-circle.current {
+      border: 2.5px solid var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-soft);
+    }
+
+    .num-circle.done-ok {
+      background: var(--ok-bg);
+      border-color: var(--green);
+      color: #4ade80;
+    }
+
+    body.light .num-circle.done-ok {
+      color: #15803d;
+    }
+
+    .num-circle.done-no {
+      background: var(--no-bg);
+      border-color: var(--red);
+      color: #f87171;
+    }
+
+    body.light .num-circle.done-no {
+      color: #b91c1c;
+    }
+
+    /* Question Card */
+    .question-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-prompt-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-prompt-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .q-speaker-btn {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--border-gold);
+      color: var(--gold);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-speaker-btn:hover {
+      background: var(--border-gold);
+      color: #110822;
+    }
+
+    /* Options */
+    .opts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .opt-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    body.light .opt-card {
+      background: #faf8ff;
+    }
+
+    .opt-card:hover:not(.locked) {
+      border-color: var(--border-gold);
+    }
+
+    .opt-card.locked {
+      cursor: default;
+    }
+
+    .opt-card.opt-correct {
+      border: 2.5px solid #22c55e !important;
+      background: var(--ok-bg) !important;
+      font-weight: 800;
+    }
+
+    .opt-card.opt-wrong {
+      border: 2px solid #ef4444 !important;
+      background: var(--no-bg) !important;
+    }
+
+    .opt-left {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .opt-badge {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Action Buttons inside Question Box */
+    .show-ans-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      transition: 0.15s;
+    }
+
+    .show-ans-btn:hover {
+      background: #15803d;
+    }
+
+    .note-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .note-drawer {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-gold);
+      font-size: 0.9rem;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .note-drawer.open {
+      display: block;
+    }
+
+    .feedback-strip {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-strip.show {
+      display: flex;
+    }
+
+    .feedback-strip.ok {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--green);
+      color: #4ade80;
+    }
+
+    body.light .feedback-strip.ok {
+      color: #14532d;
+    }
+
+    .feedback-strip.bad {
+      background: var(--no-bg);
+      border: 1.5px solid var(--red);
+      color: #fca5a5;
+    }
+
+    body.light .feedback-strip.bad {
+      color: #7f1d1d;
+    }
+
+    /* Bottom 3 Buttons */
+    .bottom-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 10px;
+    }
+
+    .bot-btn {
+      padding: 13px 10px;
+      border-radius: 13px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .bot-prev {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--gold);
+    }
+
+    .bot-prev:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .bot-next {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .bot-next:hover {
+      background: var(--purple-hover);
+    }
+
+    .bot-finish {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    /* MODAL (Menu & Save/Clear Prompt) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 3, 18, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1e0f3d;
+      border: 2px solid #6d28d9;
+      border-radius: 22px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    body.light .modal-box {
+      background: #ffffff;
+      color: #160c2e;
+    }
+
+    .modal-box h3 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .m-btn-purple {
+      background: #8b3dff;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .m-btn-red {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .m-btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* REPORT */
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .rep-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .rep-num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+    }
+
+    /* Chocolate Rain */
+    .choco-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 600;
+      overflow: hidden;
+    }
+
+    .choco-piece {
+      position: absolute;
+      top: -40px;
+      font-size: 1.8rem;
+      animation: fallChoco 1.5s linear forwards;
+    }
+
+    @keyframes fallChoco {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .bottom-bar, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="choco-rain" id="chocoRain"></div>
+
+  <div class="container">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <button class="menu-btn" onclick="handleMenuClick()">☰ <span id="uiMenuTxt">மெனு</span></button>
+
+      <div class="brand-center">
+        <div class="brand-title" id="uiBrandTitle">கணினி அறிவியல்</div>
+        <div class="brand-sub" id="uiBrandSub">R. தனசேகரன் — கணினி ஆசிரியர்</div>
+      </div>
+
+      <div class="top-actions">
+        <span class="pill-chip" id="uiChocoChip">🍫 0</span>
+        <button class="icon-btn" id="uiLangBtn" onclick="toggleLang()">EN</button>
+        <button class="icon-btn muted-state" id="uiGlobalSpeakerBtn" onclick="toggleGlobalSpeaker()" title="Auto Read All Q&A">🔇</button>
+        <button class="icon-btn" id="uiThemeBtn" onclick="toggleTheme()" title="Theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <div class="hero-banner">
+        <h1 id="uiHeroTitle">11ஆம் வகுப்பு கணினி அறிவியல் — 111 வினாக்கள்</h1>
+        <p id="uiHeroDesc">TNSCERT பாடங்கள் 1–7 • புத்தக வினாக்கள் & கூடுதல் ஒரு மதிப்பெண் வினாக்கள். பயிற்சி நிலை மற்றும் புத்தக நிலை வசதிகளுடன்.</p>
+      </div>
+
+      <!-- Saved Session Resume Banner -->
+      <div class="panel hidden" id="savedResumeBox" style="border-color: var(--border-gold);">
+        <div class="sec-head" style="margin-bottom:8px;">
+          <span id="uiSavedTitle">💾 சேமிக்கப்பட்ட பயிற்சி உள்ளது</span>
+          <div style="display:flex; gap:8px;">
+            <button class="icon-btn active-sound" onclick="resumeSavedSession()" id="uiResumeBtn">▶ தொடரவும்</button>
+            <button class="icon-btn muted-state" onclick="clearSavedSession()" id="uiClearSavedBtn">🗑 அழி</button>
+          </div>
+        </div>
+        <div style="font-size:0.84rem; color:var(--muted);" id="uiSavedMeta"></div>
+      </div>
+
+      <!-- Student Details -->
+      <div class="panel">
+        <div class="sec-head">
+          <span id="uiStuHead">🎓 மாணவர் விவரங்கள்</span>
+          <button type="button" class="icon-btn muted-state" onclick="clearStudentDetails()" id="uiClearStuBtn">🗑️ விவரங்களை அழி</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="stuName" id="uiLblName">மாணவர் பெயர் *</label>
+            <input type="text" id="stuName" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="stuSchool" id="uiLblSchool">பள்ளியின் பெயர் *</label>
+            <input type="text" id="stuSchool" value="KGBV THALAIVAIPETTAI" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="stuClass" id="uiLblClass">வகுப்பு</label>
+            <input type="text" id="stuClass" value="11th" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="stuSec" id="uiLblSec">பிரிவு</label>
+            <input type="text" id="stuSec" autocomplete="off" />
+          </div>
+        </div>
+        <div class="err-banner" id="uiErrBanner"></div>
+      </div>
+
+      <!-- Study / Practice Mode Selector & Chapters -->
+      <div class="panel">
+        <div class="sec-head"><span id="uiStageHead">🎯 நிலையைத் தேர்ந்தெடுக்கவும்</span></div>
+        <div class="mode-switch-row">
+          <button class="mode-choice" id="btnStageBook" onclick="setStage('book')">
+            <div class="mode-choice-title" id="uiStageBookTitle">📖 புத்தக நிலை (Book Mode)</div>
+            <div class="mode-choice-sub" id="uiStageBookSub">💡 சரியான விடையைக் காட்டு + பாடப்புத்தகக் குறிப்பு</div>
+          </button>
+          <button class="mode-choice selected" id="btnStagePractice" onclick="setStage('practice')">
+            <div class="mode-choice-title" id="uiStagePracTitle">📝 பயிற்சி நிலை (Practice Mode)</div>
+            <div class="mode-choice-sub" id="uiStagePracSub">சுய மதிப்பீடு + வினா வாசிப்பு (🔊) + உடனடி மதிப்பெண்</div>
+          </button>
+        </div>
+
+        <div class="sec-head"><span id="uiQuickHead">⚡ விரைவு தேர்வுகள்</span></div>
+        <div class="quick-modes">
+          <button class="quick-card" onclick="startQuiz('all')">
+            <div style="font-weight:900; color:var(--gold);" id="uiAllTitle">📘 முழு 111 வினாக்கள் (பாடம் 1–7)</div>
+            <div style="font-size:0.8rem; color:var(--muted);" id="uiAllSub">அனைத்துப் பாடங்களின் 111 வினாக்களும்</div>
+          </button>
+          <button class="quick-card" onclick="startQuiz('quick15')">
+            <div style="font-weight:900; color:var(--gold);" id="uiQ15Title">⚡ விரைவு சவால் (15 வினாக்கள்)</div>
+            <div style="font-size:0.8rem; color:var(--muted);" id="uiQ15Sub">சீரற்ற 15 வினாக்கள் + மதிப்பெண் அறிக்கை</div>
+          </button>
+          <button class="quick-card" onclick="startQuiz('mega30')">
+            <div style="font-weight:900; color:var(--gold);" id="uiQ30Title">🏆 மெகா சவால் (30 வினாக்கள்)</div>
+            <div style="font-size:0.8rem; color:var(--muted);" id="uiQ30Sub">சீரற்ற 30 வினாக்கள் + முழு அறிக்கை</div>
+          </button>
+        </div>
+
+        <div class="sec-head">
+          <span id="uiChaptersHead">📚 பாடம் வாரியான வினாக்கள் (பாடம் 1–7)</span>
+          <span style="font-size:0.78rem; color:var(--muted);" id="uiChaptersHint">பாடத்தைத் தட்டித் தொடங்கவும்</span>
+        </div>
+        <div class="units-grid" id="unitsGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="student-score-bar">
+        <span class="stu-badge" id="uiStuHeaderInfo">மாணவர் (11) • பள்ளி</span>
+        <span class="score-pill" id="uiLiveScorePill">மதிப்பெண்: 0 / 0</span>
+      </div>
+
+      <div class="q-top-nav">
+        <div class="nav-sq-group">
+          <button class="sq-btn" onclick="handleMenuClick()" title="Back">←</button>
+          <button class="sq-btn" id="uiTopPrevBtn" onclick="prevQ()" title="Previous">◀</button>
+        </div>
+
+        <div class="q-title-center">
+          <div class="q-main-count" id="uiQCounter">கேள்வி 01 / 15</div>
+          <div class="q-sub-meta" id="uiQMeta">பாடம் 1 • பயிற்சி நிலை</div>
+        </div>
+
+        <button class="sq-btn" id="uiTopNextBtn" onclick="nextQ()" title="Next">▶</button>
+      </div>
+
+      <div class="prog-track">
+        <div class="prog-fill" id="uiProgFill"></div>
+      </div>
+
+      <div class="num-strip" id="uiNumStrip"></div>
+
+      <div class="question-box">
+        <div class="q-prompt-row">
+          <div class="q-prompt-text" id="uiQText"></div>
+          <button class="q-speaker-btn" id="uiPracticeSpeakerBtn" onclick="speakQuestionOnly()" title="Read Question">
+            🔊
+          </button>
+        </div>
+
+        <div class="opts-stack" id="uiOptsStack"></div>
+
+        <!-- Book Mode: Show Correct Answer -->
+        <button class="show-ans-btn hidden" id="uiShowAnsBtn" onclick="revealBookAnswer()">
+          💡 <span id="uiShowAnsTxt">சரியான விடையைக் காட்டு</span>
+        </button>
+
+        <!-- Textbook Hint / Note -->
+        <button class="note-btn" onclick="toggleNoteDrawer()">
+          📘 <span id="uiNoteBtnTxt">குறிப்பு / TNSCERT பாடப்புத்தகக் குறிப்பு</span>
+        </button>
+
+        <div class="note-drawer" id="uiNoteDrawer"></div>
+
+        <div class="feedback-strip" id="uiFeedbackStrip">
+          <span id="uiFeedbackMsg"></span>
+          <span id="uiFeedbackIcon"></span>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <button class="bot-btn bot-prev" id="uiBotPrevBtn" onclick="prevQ()">
+          ◀ <span id="uiBotPrevTxt">முந்தைய வினா</span>
+        </button>
+        <button class="bot-btn bot-next" id="uiBotNextBtn" onclick="nextQ()">
+          <span id="uiBotNextTxt">அடுத்த வினா</span> ▶
+        </button>
+        <button class="bot-btn bot-finish" onclick="openReport()">
+          ✓ <span id="uiBotFinishTxt">முடித்தல்</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- REPORT VIEW -->
+    <section id="reportView" class="panel hidden">
+      <div style="text-align:center; margin-bottom:14px;">
+        <h2 style="color:var(--gold);" id="uiRepHeading">📋 மதிப்பெண் அறிக்கை</h2>
+        <div style="font-size:0.82rem; color:var(--muted);" id="uiRepTimestamp"></div>
+      </div>
+
+      <table style="margin-bottom:12px;">
+        <tr>
+          <th id="uiRepThName">மாணவர் பெயர்</th>
+          <td id="uiRepTdName"></td>
+          <th id="uiRepThClass">வகுப்பு / பிரிவு</th>
+          <td id="uiRepTdClass"></td>
+        </tr>
+        <tr>
+          <th id="uiRepThSchool">பள்ளி</th>
+          <td id="uiRepTdSchool"></td>
+          <th id="uiRepThMode">பாடம் / நிலை</th>
+          <td id="uiRepTdMode"></td>
+        </tr>
+      </table>
+
+      <div class="rep-grid">
+        <div class="rep-stat">
+          <div class="rep-num" id="uiRepScore">0 / 0</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="uiRepLblScore">மதிப்பெண்</div>
+        </div>
+        <div class="rep-stat">
+          <div class="rep-num" id="uiRepChoco">0 🍫</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="uiRepLblChoco">சாக்லேட் பரிசு</div>
+        </div>
+        <div class="rep-stat">
+          <div class="rep-num" id="uiRepPct">0%</div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="uiRepLblPct">சதவீதம்</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th id="uiColQ">வினா</th>
+              <th id="uiColYou">உங்கள் விடை</th>
+              <th id="uiColCor">சரியான விடை</th>
+              <th id="uiColSt">நிலை</th>
+            </tr>
+          </thead>
+          <tbody id="uiRepTbody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;" class="no-print">
+        <button class="icon-btn" onclick="window.print()">🖨 <span id="uiPrintTxt">அச்சிடு / PDF</span></button>
+        <button class="menu-btn" onclick="goHomeDirect()">🏠 <span id="uiHomeBackTxt">முகப்புத் திரை</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- SAVE / CLEAR EXIT MODAL (Matches Screenshot) -->
+  <div class="modal-overlay" id="exitModal" onclick="if(event.target===this) closeExitModal()">
+    <div class="modal-box">
+      <h3 id="uiExitModalTitle">முகப்புத் திரைக்குச் செல்லும் முன் ஒன்றைத் தேர்ந்தெடுக்கவும்:</h3>
+      <div class="modal-stack">
+        <button class="m-btn-purple" onclick="saveAndExit()" id="uiBtnSaveExit">
+          💾 சேமி - முழுவதையும் சேமித்துச் செல்
+        </button>
+        <button class="m-btn-red" onclick="clearAndExit()" id="uiBtnClearExit">
+          🗑️ அழி - எல்லாவற்றையும் அழித்துச் செல்
+        </button>
+        <button class="m-btn-outline" onclick="closeExitModal()" id="uiBtnCancelExit">
+          ரத்து செய்யவும்
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tnscert_11cs_quiz_save_v1";
+
+    const UNITS = [
+      { id: "ch1", icon: "🖥️", ta: "பாடம் 1: கணினி அறிமுகம்", en: "Chapter 1: Introduction to Computers" },
+      { id: "ch2", icon: "🔢", ta: "பாடம் 2: எண்முறைகள் & பூலியன் இயற்கணிதம்", en: "Chapter 2: Number Systems & Boolean Algebra" },
+      { id: "ch3", icon: "⚙️", ta: "பாடம் 3: கணினி அமைப்பு", en: "Chapter 3: Computer Organization" },
+      { id: "ch4", icon: "💿", ta: "பாடம் 4: இயக்க அமைப்பின் கோட்பாட்டு கருத்துக்கள்", en: "Chapter 4: Theoretical Concepts of Operating System" },
+      { id: "ch5", icon: "🪟", ta: "பாடம் 5: விண்டோஸ்-ல் வேலை செய்தல்", en: "Chapter 5: Working with Windows Operating System" },
+      { id: "ch6", icon: "🧩", ta: "பாடம் 6: விவரக்குறிப்பு மற்றும் அருவமாக்கம்", en: "Chapter 6: Specification and Abstraction" },
+      { id: "ch7", icon: "🔀", ta: "பாடம் 7: பிரித்தல் மற்றும் ஒருங்கிணைத்தல்", en: "Chapter 7: Composition and Decomposition" }
+    ];
+
+    const QUESTIONS = [
+      // ==================== CHAPTER 1 (22) ====================
+      {
+        unit: "ch1", code: "CH1-BB1", ans: 0,
+        ta: {
+          q: "முதல் தலைமுறை கணிப்பொறிகளில் பயன்படுத்தப்பட்ட பகுதிப்பொருள் எது?",
+          hint: "முதல் தலைமுறை (1940-1956) கணிப்பொறிகளில் வெற்றிடக் குழல்கள் (Vacuum tubes) பயன்பட்டன.",
+          exp: "முதல் தலைமுறை கணிப்பொறிகளின் முதன்மைப் பகுதிப்பொருள் வெற்றிடக் குழல் (Vacuum tube) ஆகும்."
+        },
+        en: {
+          q: "First generation computers used:",
+          hint: "1st generation (1940-1956) used Vacuum tubes.",
+          exp: "The main component used in first generation computers was Vacuum tubes."
+        },
+        opts: {
+          ta: ["வெற்றிடக் குழல்", "திரிதடையகம்", "ஒருங்கிணைந்தச் சுற்றுகள்", "நுண்செயலிகள்"],
+          en: ["Vacuum tubes", "Transistors", "Integrated circuits", "Microprocessors"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB2", ans: 2,
+        ta: {
+          q: "தற்காலிக நினைவகம் எது?",
+          hint: "மின்சாரம் துண்டிக்கப்படும்போது தரவுகளை இழக்கும் அழியும் நினைவகம் (Volatile memory).",
+          exp: "RAM (Random Access Memory) என்பது தற்காலிக (அழியும்) முதன்மை நினைவகமாகும்."
+        },
+        en: {
+          q: "Name the volatile memory:",
+          hint: "Memory that loses data when power is turned off.",
+          exp: "RAM (Random Access Memory) is a volatile temporary memory."
+        },
+        opts: {
+          ta: ["ROM", "PROM", "RAM", "EPROM"],
+          en: ["ROM", "PROM", "RAM", "EPROM"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB3", ans: 2,
+        ta: {
+          q: "வெளியீட்டு சாதனத்தை அடையாளம் காண்க.",
+          hint: "தகவலைப் பயனருக்குக் காட்டும் சாதனம் (Monitor).",
+          exp: "திரையகம் (Monitor) ஒரு வெளியீட்டு சாதனமாகும். விசைப்பலகை மற்றும் சுட்டி உள்ளீட்டு சாதனங்கள்."
+        },
+        en: {
+          q: "Identify the output device:",
+          hint: "Displays processed information to the user.",
+          exp: "Monitor is an output device, while keyboard and mouse are input devices."
+        },
+        opts: {
+          ta: ["விசைப்பலகை", "நினைவகம்", "திரையகம்", "சுட்டி"],
+          en: ["Keyboard", "Memory", "Monitor", "Mouse"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB4", ans: 1,
+        ta: {
+          q: "உள்ளீட்டு சாதனத்தை அடையாளம் காண்க.",
+          hint: "கணிப்பொறிக்குத் தரவுகளை உள்ளிட உதவும் சுட்டும் சாதனம்.",
+          exp: "சுட்டி (Mouse) ஒரு உள்ளீட்டு சாதனமாகும். மற்றவை வெளியீட்டு சாதனங்கள்."
+        },
+        en: {
+          q: "Identify the input device:",
+          hint: "Pointing device used to send input to a computer.",
+          exp: "Mouse is an input device; printer, plotter, and projector are output devices."
+        },
+        opts: {
+          ta: ["அச்சுப்பொறி", "சுட்டி", "வரைவி", "படவீழ்த்தி"],
+          en: ["Printer", "Mouse", "Plotter", "Projector"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB5", ans: 1,
+        ta: {
+          q: "கட்டிட வரைபடத் திட்டம், பிளக்ஸ் அட்டை போன்றவற்றை அச்சிடப் பயன்படும் வெளியீட்டு சாதனம் எது?",
+          hint: "பெரிய அளவிலான வரைபடங்களை அச்சிட வரைவி (Plotter) பயன்படுகிறது.",
+          exp: "வரைவி (Plotter) என்பது கட்டிட வரைபடத் திட்டங்கள் மற்றும் பிளக்ஸ் அட்டைகளை அச்சிடப் பயன்படும் வெளியீட்டு சாதனம்."
+        },
+        en: {
+          q: "Which output device is used for printing building plan, flex board, etc.?",
+          hint: "Plotter is used for large graphical printouts.",
+          exp: "A Plotter is an output device used to print building plans, flex boards, etc."
+        },
+        opts: {
+          ta: ["வெப்ப அச்சுப்பொறி", "வரைவி", "புள்ளி அச்சுப்பொறி", "மைபீச்சு அச்சுப்பொறி"],
+          en: ["Thermal printer", "Plotter", "Dot matrix", "Inkjet printer"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB6", ans: 0,
+        ta: {
+          q: "ஏ.டி.எம் (ATM) இயந்திரங்களில், கீழ்க்கண்டவற்றுள் எது பயன்படுத்தப்படுகிறது?",
+          hint: "விரலால் தொட்டுத் தேர்வு செய்யும் திரை (Touch Screen).",
+          exp: "ஏ.டி.எம் இயந்திரங்களில் பயனர் உள்ளீட்டிற்காக தொடுதிரை (Touch Screen) பயன்படுத்தப்படுகிறது."
+        },
+        en: {
+          q: "In ATM machines, which one of the following is used to:",
+          hint: "Users interact directly by touching the display.",
+          exp: "Touch Screen is used in ATM machines for user interaction."
+        },
+        opts: {
+          ta: ["தொடுதிரை", "திரையகம்", "ஒலி பெருக்கி", "அச்சுப்பொறி"],
+          en: ["Touch Screen", "Monitor", "Speaker", "Printer"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB7", ans: 0,
+        ta: {
+          q: "ஒரு கணிப்பொறி மீண்டும் தொடங்கும் போது எந்த வகையான தொடங்குதலைப் பயன்படுத்துகிறது?",
+          hint: "இயங்கிக் கொண்டிருக்கும் கணிப்பொறியை Restart செய்யும்போது உடன் தொடக்கம் (Warm booting) நிகழும்.",
+          exp: "மீண்டும் தொடங்கும் போது (Restart) கணிப்பொறி உடன் தொடக்கத்தைப் (Warm Booting) பயன்படுத்துகிறது."
+        },
+        en: {
+          q: "When a system restarts, which type of booting is used?",
+          hint: "Restarting an already powered-on system is Warm booting.",
+          exp: "When a system restarts, Warm booting is used."
+        },
+        opts: {
+          ta: ["உடன் தொடக்கம்", "தண் தொடக்கம்", "தொடு தொடக்கம்", "மெய் தொடக்கம்"],
+          en: ["Warm booting", "Cold booting", "Touch boot", "Real boot"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB8", ans: 2,
+        ta: {
+          q: "POST -ன் விரிவாக்கம்:",
+          hint: "Power On Self Test.",
+          exp: "POST என்பதன் விரிவாக்கம் Power on Self Test ஆகும்."
+        },
+        en: {
+          q: "Expand POST:",
+          hint: "Power On Self Test.",
+          exp: "POST stands for Power on Self Test."
+        },
+        opts: {
+          ta: ["Post on self Test", "Power on Software Test", "Power on Self Test", "Power on Self Text"],
+          en: ["Post on self Test", "Power on Software Test", "Power on Self Test", "Power on Self Text"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB9", ans: 1,
+        ta: {
+          q: "கீழ்வருவனவற்றுள் எது ஒரு முதன்மை நினைவகமாகும்?",
+          hint: "RAM ஒரு முதன்மை நினைவகம் (Primary memory).",
+          exp: "RAM என்பது கணிப்பொறியின் முதன்மை நினைவகமாகும்."
+        },
+        en: {
+          q: "Which one of the following is the main memory?",
+          hint: "RAM is volatile main memory.",
+          exp: "RAM is the main (primary) memory of a computer."
+        },
+        opts: {
+          ta: ["ROM", "RAM", "Flash drive", "Hard disk"],
+          en: ["ROM", "RAM", "Flash drive", "Hard disk"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-BB10", ans: 2,
+        ta: {
+          q: "எந்த கணிப்பொறி தலைமுறையில் ஒருங்கிணைந்த சுற்றுகள் (IC) பயன்படுத்தப்பட்டது?",
+          hint: "மூன்றாம் தலைமுறை (1964-1971) கணிப்பொறிகளில் ஒருங்கிணைந்த சுற்றுகள் பயன்பட்டன.",
+          exp: "மூன்றாம் தலைமுறை கணிப்பொறிகளில் ஒருங்கிணைந்த சுற்றுகள் (Integrated Circuits) பயன்படுத்தப்பட்டன."
+        },
+        en: {
+          q: "Which generation of computer used IC's?",
+          hint: "3rd generation (1964-1971) introduced Integrated Circuits.",
+          exp: "Integrated Circuits (ICs) were used in the Third generation of computers."
+        },
+        opts: {
+          ta: ["முதலாம்", "இரண்டாம்", "மூன்றாம்", "நான்காம்"],
+          en: ["First", "Second", "Third", "Fourth"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD1", ans: 0,
+        ta: {
+          q: "பொருத்துக:\na) முதல் தலைமுறை கணிப்பொறி - (i) Honeywell 6000 series\nb) இரண்டாம் தலைமுறை கணிப்பொறி - (ii) 1971-1980\nc) மூன்றாம் தலைமுறை கணிப்பொறி - (iii) திரிதடையங்கள்\nd) நான்காம் தலைமுறை கணிப்பொறி - (iv) இயந்திர மொழி",
+          hint: "a-iv (இயந்திர மொழி), b-iii (திரிதடையங்கள்), c-i (Honeywell 6000), d-ii (1971-1980).",
+          exp: "முதல் தலைமுறை: இயந்திர மொழி (iv), இரண்டாம் தலைமுறை: திரிதடையங்கள் (iii), மூன்றாம் தலைமுறை: Honeywell 6000 series (i), நான்காம் தலைமுறை: 1971-1980 (ii)."
+        },
+        en: {
+          q: "Match the following:\na) First Generation - (i) Honeywell 6000 series\nb) Second Generation - (ii) 1971-1980\nc) Third Generation - (iii) Transistors\nd) Fourth Generation - (iv) Machine Language",
+          hint: "a-iv, b-iii, c-i, d-ii.",
+          exp: "1st Gen: Machine Language (iv), 2nd Gen: Transistors (iii), 3rd Gen: Honeywell 6000 series (i), 4th Gen: 1971-1980 (ii)."
+        },
+        opts: {
+          ta: ["iv, iii, i, ii", "i, iii, iv, ii", "i, ii, iii, iv", "i, ii, iv, iii"],
+          en: ["iv, iii, i, ii", "i, iii, iv, ii", "i, ii, iii, iv", "i, ii, iv, iii"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD2", ans: 3,
+        ta: {
+          q: "மீப்பெரு அளவிலான ஒருங்கிணைந்த சுற்றுகள் (Ultra Large Scale Integration - ULSI) எந்த கணிப்பொறியில் காணப்படுகிறது?",
+          hint: "ஐந்தாம் தலைமுறை (1980 முதல் இன்று வரை) ULSI தொழில்நுட்பத்தைப் பயன்படுத்துகிறது.",
+          exp: "ULSI (Ultra Large Scale Integration) ஐந்தாம் தலைமுறை கணிப்பொறிகளில் பயன்படுத்தப்படுகிறது."
+        },
+        en: {
+          q: "Ultra Large Scale Integration (ULSI) is found in which generation of computers?",
+          hint: "Fifth generation (1980 - till date) uses ULSI.",
+          exp: "ULSI is used in Fifth generation computers."
+        },
+        opts: {
+          ta: ["இரண்டாம் தலைமுறை கணிப்பொறி", "மூன்றாம் தலைமுறை கணிப்பொறி", "நான்காம் தலைமுறை கணிப்பொறி", "ஐந்தாம் தலைமுறை கணிப்பொறி"],
+          en: ["Second generation computer", "Third generation computer", "Fourth generation computer", "Fifth generation computer"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD3", ans: 3,
+        ta: {
+          q: "ALU - ன் விரிவாக்கம்:",
+          hint: "Arithmetic and Logic Unit.",
+          exp: "ALU என்பதன் விரிவாக்கம் Arithmetic and Logic Unit (கணித ஏரணச் செயலகம்) ஆகும்."
+        },
+        en: {
+          q: "Expand ALU:",
+          hint: "Arithmetic and Logic Unit.",
+          exp: "ALU stands for Arithmetic and Logic Unit."
+        },
+        opts: {
+          ta: ["Arithmetic and Literal Unit", "Automatic and Logistic Unit", "Arithmetic and Logarithmic Unit", "Arithmetic and Logic Unit"],
+          en: ["Arithmetic and Literal Unit", "Automatic and Logistic Unit", "Arithmetic and Logarithmic Unit", "Arithmetic and Logic Unit"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD4", ans: 1,
+        ta: {
+          q: "RAM - ன் விரிவாக்கம்:",
+          hint: "Random Access Memory.",
+          exp: "RAM என்பதன் விரிவாக்கம் Random Access Memory ஆகும்."
+        },
+        en: {
+          q: "Expand RAM:",
+          hint: "Random Access Memory.",
+          exp: "RAM stands for Random Access Memory."
+        },
+        opts: {
+          ta: ["Radio Access Memory", "Random Access Memory", "Random Address Memory", "Random Access Member"],
+          en: ["Radio Access Memory", "Random Access Memory", "Random Address Memory", "Random Access Member"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD5", ans: 0,
+        ta: {
+          q: "ROM - ன் விரிவாக்கம்:",
+          hint: "Read Only Memory.",
+          exp: "ROM என்பதன் விரிவாக்கம் Read Only Memory ஆகும்."
+        },
+        en: {
+          q: "Expand ROM:",
+          hint: "Read Only Memory.",
+          exp: "ROM stands for Read Only Memory."
+        },
+        opts: {
+          ta: ["Read Only Memory", "Random Open Memory", "Response Optional Memory", "Read Optional Memory"],
+          en: ["Read Only Memory", "Random Open Memory", "Response Optional Memory", "Read Optional Memory"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD6", ans: 1,
+        ta: {
+          q: "Q.R. - ன் விரிவாக்கம்:",
+          hint: "Quick Response.",
+          exp: "Q.R. (QR Code) என்பதன் விரிவாக்கம் Quick Response ஆகும்."
+        },
+        en: {
+          q: "Expand Q.R.:",
+          hint: "Quick Response.",
+          exp: "Q.R. stands for Quick Response."
+        },
+        opts: {
+          ta: ["Question Response", "Quick Response", "Question Reader", "Quick Reader"],
+          en: ["Question Response", "Quick Response", "Question Reader", "Quick Reader"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD7", ans: 1,
+        ta: {
+          q: "CRT -ன் விரிவாக்கம்:",
+          hint: "Cathode Ray Tube.",
+          exp: "CRT என்பதன் விரிவாக்கம் Cathode Ray Tube ஆகும்."
+        },
+        en: {
+          q: "Expand CRT:",
+          hint: "Cathode Ray Tube.",
+          exp: "CRT stands for Cathode Ray Tube."
+        },
+        opts: {
+          ta: ["Cassette Radio Terminal", "Cathode Ray Tube", "Cathode Ray Terminal", "Cathode Ray Train"],
+          en: ["Cassette Radio Terminal", "Cathode Ray Tube", "Cathode Ray Terminal", "Cathode Ray Train"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD8", ans: 2,
+        ta: {
+          q: "LCD - ன் விரிவாக்கம்:",
+          hint: "Liquid Crystal Display.",
+          exp: "LCD என்பதன் விரிவாக்கம் Liquid Crystal Display ஆகும்."
+        },
+        en: {
+          q: "Expand LCD:",
+          hint: "Liquid Crystal Display.",
+          exp: "LCD stands for Liquid Crystal Display."
+        },
+        opts: {
+          ta: ["Light Crystal Display", "Liquid Cathode Display", "Liquid Crystal Display", "Least Crystal Display"],
+          en: ["Light Crystal Display", "Liquid Cathode Display", "Liquid Crystal Display", "Least Crystal Display"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD9", ans: 3,
+        ta: {
+          q: "LED - ன் விரிவாக்கம்:",
+          hint: "Light Emitting Diodes.",
+          exp: "LED என்பதன் விரிவாக்கம் Light Emitting Diodes ஆகும்."
+        },
+        en: {
+          q: "Expand LED:",
+          hint: "Light Emitting Diodes.",
+          exp: "LED stands for Light Emitting Diodes."
+        },
+        opts: {
+          ta: ["Liquid Emitting Diodes", "Least Emitting Diodes", "Laser Emitting Diodes", "Light Emitting Diodes"],
+          en: ["Liquid Emitting Diodes", "Least Emitting Diodes", "Laser Emitting Diodes", "Light Emitting Diodes"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD10", ans: 0,
+        ta: {
+          q: "VGA - ன் விரிவாக்கம்:",
+          hint: "Video Graphics Array.",
+          exp: "VGA என்பதன் விரிவாக்கம் Video Graphics Array ஆகும்."
+        },
+        en: {
+          q: "Expand VGA:",
+          hint: "Video Graphics Array.",
+          exp: "VGA stands for Video Graphics Array."
+        },
+        opts: {
+          ta: ["Video Graphics Array", "Video Graphics Adapter", "Vector Graphics Adapter", "Video Graphics Accessor"],
+          en: ["Video Graphics Array", "Video Graphics Adapter", "Vector Graphics Adapter", "Video Graphics Accessor"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD11", ans: 0,
+        ta: {
+          q: "பின்வரும் எந்த கணிப்பொறி அமைப்பின் ஒரு பாகமாக முதல் திரையகம் (Monitor) இருந்தது?",
+          hint: "1973-ல் உருவாக்கப்பட்ட Xerox Alto கணிப்பொறி அமைப்பில் முதல் திரையகம் இடம்பெற்றது.",
+          exp: "Xerox Alto கணிப்பொறி அமைப்பின் ஒரு பாகமாக முதல் திரையகம் இருந்தது."
+        },
+        en: {
+          q: "The first computer monitor was part of which computer system?",
+          hint: "Developed in 1973 by Xerox.",
+          exp: "The first computer monitor was part of the Xerox Alto computer system."
+        },
+        opts: {
+          ta: ["Xerox Alto", "IBM 1620", "ENIAC 1800", "Pentium I"],
+          en: ["Xerox Alto", "IBM 1620", "ENIAC 1800", "Pentium I"]
+        }
+      },
+      {
+        unit: "ch1", code: "CH1-ADD12", ans: 1,
+        ta: {
+          q: "BIOS -ன் விரிவாக்கம்:",
+          hint: "Basic Input Output System.",
+          exp: "BIOS என்பதன் விரிவாக்கம் Basic Input Output System ஆகும்."
+        },
+        en: {
+          q: "Expand BIOS:",
+          hint: "Basic Input Output System.",
+          exp: "BIOS stands for Basic Input Output System."
+        },
+        opts: {
+          ta: ["Basic Input Output Software", "Basic Input Output System", "Beginners Input Output Services", "Basic Input Output Strategy"],
+          en: ["Basic Input Output Software", "Basic Input Output System", "Beginners Input Output Services", "Basic Input Output Strategy"]
+        }
+      },
+
+      // ==================== CHAPTER 2 (37) ====================
+      {
+        unit: "ch2", code: "CH2-BB1", ans: 2,
+        ta: {
+          q: "கணிப்பொறியின் மைய செயலகத்தில் பிட்டுகளின் எண்ணிக்கை எவ்வாறு குறிப்பிடப்படுகிறது?",
+          hint: "Word length (வேர்டு நீளம்) என்பது CPU செயல்படுத்தும் பிட்டுகளின் எண்ணிக்கை.",
+          exp: "கணிப்பொறியின் மைய செயலகத்தில் செயல்படுத்தப்படும் பிட்டுகளின் எண்ணிக்கை வேர்டு நீளம் (Word length) எனப்படும்."
+        },
+        en: {
+          q: "Which refers to the number of bits processed by a computer's CPU?",
+          hint: "Word length.",
+          exp: "Word length refers to the number of bits processed by a computer's CPU."
+        },
+        opts: {
+          ta: ["பைட்", "நிபில்", "வேர்டு நீளம்", "பிட்"],
+          en: ["Byte", "Nibble", "Word length", "Bit"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB2", ans: 2,
+        ta: {
+          q: "ஒரு கிலோபைட் என்பது எத்தனை பைட்டுகளைக் கொண்டது?",
+          hint: "2¹⁰ = 1024 பைட்டுகள்.",
+          exp: "ஒரு கிலோபைட் (1 KB) என்பது 1024 பைட்டுகளைக் கொண்டது."
+        },
+        en: {
+          q: "How many bytes does 1 KiloByte contain?",
+          hint: "2¹⁰ = 1024.",
+          exp: "1 KiloByte contains 1024 bytes."
+        },
+        opts: {
+          ta: ["1000", "8", "1024", "4"],
+          en: ["1000", "8", "1024", "4"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB3", ans: 1,
+        ta: {
+          q: "ASCII என்பதன் விரிவாக்கம்:",
+          hint: "American Standard Code for Information Interchange.",
+          exp: "ASCII என்பதன் விரிவாக்கம் American Standard Code for Information Interchange ஆகும்."
+        },
+        en: {
+          q: "Expansion for ASCII:",
+          hint: "American Standard Code for Information Interchange.",
+          exp: "ASCII stands for American Standard Code for Information Interchange."
+        },
+        opts: {
+          ta: ["American Standard School Code for Information Interchange", "American Standard Code for Information Interchange", "All Standard Code for Information Interchange", "American Society Code for Information Interchange"],
+          en: ["American Standard School Code for Information Interchange", "American Standard Code for Information Interchange", "All Standard Code for Information Interchange", "American Society Code for Information Interchange"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB4", ans: 2,
+        ta: {
+          q: "2^50 என்பது எதைக் குறிக்கும்?",
+          hint: "2¹⁰=Kilo, 2²⁰=Mega, 2³⁰=Giga, 2⁴⁰=Tera, 2⁵⁰=Peta.",
+          exp: "2^50 என்பது பீட்டா (Peta) என்பதைக் குறிக்கும்."
+        },
+        en: {
+          q: "2^50 is referred as:",
+          hint: "2¹⁰=Kilo, 2²⁰=Mega, 2³⁰=Giga, 2⁴⁰=Tera, 2⁵⁰=Peta.",
+          exp: "2^50 is referred to as Peta."
+        },
+        opts: {
+          ta: ["கிலோ (Kilo)", "டெரா (Tera)", "பீட்டா (Peta)", "ஜீட்டா (Zeta)"],
+          en: ["Kilo", "Tera", "Peta", "Zeta"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB5", ans: 0,
+        ta: {
+          q: "Binary Coded Decimal (BCD) முறையில் எத்தனை எழுத்துருக்களைக் கையாள முடியும்?",
+          hint: "BCD என்பது 6-பிட் குறியீட்டு முறை → 2⁶ = 64 எழுத்துருக்கள்.",
+          exp: "BCD முறையில் 64 (2⁶) எழுத்துருக்களைக் கையாள முடியும்."
+        },
+        en: {
+          q: "How many characters can be handled in Binary Coded Decimal System?",
+          hint: "6-bit encoding system: 2⁶ = 64.",
+          exp: "Binary Coded Decimal (BCD) system can handle 64 characters."
+        },
+        opts: {
+          ta: ["64", "255", "256", "128"],
+          en: ["64", "255", "256", "128"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB6", ans: 2,
+        ta: {
+          q: "1101₂ -க்கு நிகரான பதினாறு நிலைமதிப்பு (Hexadecimal) எது?",
+          hint: "8 + 4 + 0 + 1 = 13 → பதினாறு நிலை எண்முறையில் 13 என்பது D.",
+          exp: "1101₂ = 13₁₀ = D₁₆ ஆகும்."
+        },
+        en: {
+          q: "For 1101₂ the equal Hexadecimal equivalent is:",
+          hint: "1101₂ = 13₁₀ = D in hexadecimal.",
+          exp: "1101₂ equals 13 in decimal, which is represented as D in Hexadecimal."
+        },
+        opts: {
+          ta: ["F", "E", "D", "B"],
+          en: ["F", "E", "D", "B"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB7", ans: 1,
+        ta: {
+          q: "00100110 க்கான 1-ன் நிரப்பி (1's Complement) எது?",
+          hint: "0-ஐ 1 ஆகவும், 1-ஐ 0 ஆகவும் மாற்றவும்.",
+          exp: "00100110 இல் 0-ஐ 1 ஆகவும் 1-ஐ 0 ஆகவும் மாற்றினால் 11011001 கிடைக்கும்."
+        },
+        en: {
+          q: "What is the 1's complement of 00100110?",
+          hint: "Invert each bit (0 → 1 and 1 → 0).",
+          exp: "Inverting every bit of 00100110 gives 11011001."
+        },
+        opts: {
+          ta: ["00100110", "11011001", "11010001", "00101001"],
+          en: ["00100110", "11011001", "11010001", "00101001"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-BB8", ans: 2,
+        ta: {
+          q: "கீழ்க்கண்டவற்றில் எது எண்ணிலை (Octal) எண் அல்ல?",
+          hint: "எண்ணிலை எண்களில் 0 முதல் 7 வரை மட்டுமே இலக்கங்கள் இருக்கும்; 8 வராது.",
+          exp: "எண்ணிலை எண்முறையின் அடிமானம் 8 (0–7 இலக்கங்கள் மட்டுமே). 876 இல் '8' உள்ளதால் அது எண்ணிலை எண் அல்ல."
+        },
+        en: {
+          q: "Which amongst this is not an Octal number?",
+          hint: "Octal digits range only from 0 to 7.",
+          exp: "Octal numbers use digits 0–7 only. Since 876 contains digit 8, it is not an Octal number."
+        },
+        opts: {
+          ta: ["645", "234", "876", "123"],
+          en: ["645", "234", "876", "123"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD1", ans: 0,
+        ta: {
+          q: "கணிப்பொறிகள் புரிந்துகொள்ளக்கூடிய 0 மற்றும் 1 ஆகியவை _______ என அழைக்கப்படுகின்றது.",
+          hint: "0 மற்றும் 1 ஆகியவற்றால் ஆன மொழி இயந்திர மொழி (Machine language).",
+          exp: "0 மற்றும் 1 ஆகியவற்றால் ஆன மொழி இயந்திர மொழி (Machine language) என அழைக்கப்படுகிறது."
+        },
+        en: {
+          q: "0 and 1 that computers understand are called _______.",
+          hint: "Machine language.",
+          exp: "0s and 1s understood directly by computers are called Machine language."
+        },
+        opts: {
+          ta: ["இயந்திர மொழி", "உயர்நிலை மொழி", "அசெம்ப்ளி மொழி", "வினவல் அமைப்பு மொழி"],
+          en: ["Machine language", "High level language", "Assembly language", "Query language"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD2", ans: 1,
+        ta: {
+          q: "இருநிலை எண்களான 0 அல்லது 1 _______ என அழைக்கப்படும்.",
+          hint: "Binary digit என்பதன் சுருக்கம் பிட் (Bit).",
+          exp: "இருநிலை எண்களான 0 அல்லது 1 பிட் (Bit) என அழைக்கப்படும்."
+        },
+        en: {
+          q: "A binary digit 0 or 1 is called a _______.",
+          hint: "Bit.",
+          exp: "A binary digit 0 or 1 is called a Bit."
+        },
+        opts: {
+          ta: ["பைட்", "பிட்", "நிபில்", "வேர்டு"],
+          en: ["Byte", "Bit", "Nibble", "Word"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD3", ans: 1,
+        ta: {
+          q: "நிபில் (Nibble) என்பது _______ பிட்டுகளின் தொகுதி.",
+          hint: "அரை பைட் = 4 பிட்டுகள்.",
+          exp: "ஒரு நிபில் (Nibble) என்பது 4 பிட்டுகளின் தொகுதியாகும்."
+        },
+        en: {
+          q: "A Nibble is a collection of _______ bits.",
+          hint: "Half a byte = 4 bits.",
+          exp: "A Nibble is a collection of 4 bits."
+        },
+        opts: {
+          ta: ["2", "4", "8", "16"],
+          en: ["2", "4", "8", "16"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD4", ans: 2,
+        ta: {
+          q: "1 கிலோ பைட் என்பது 1024 பைட்டுகள் அதாவது _______ பைட்டுகள் ஆகும்.",
+          hint: "1024 = 2¹⁰.",
+          exp: "1024 பைட்டுகள் என்பது 2¹⁰ பைட்டுகள் ஆகும்."
+        },
+        en: {
+          q: "1 Kilobyte is 1024 bytes, which is equal to _______ bytes.",
+          hint: "1024 = 2¹⁰.",
+          exp: "1024 bytes is equal to 2¹⁰ bytes."
+        },
+        opts: {
+          ta: ["2⁴⁰", "2²⁰", "2¹⁰", "2³⁰"],
+          en: ["2⁴⁰", "2²⁰", "2¹⁰", "2³⁰"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD5", ans: 2,
+        ta: {
+          q: "BCD -ன் விரிவாக்கம்:",
+          hint: "Binary Coded Decimal.",
+          exp: "BCD என்பதன் விரிவாக்கம் Binary Coded Decimal ஆகும்."
+        },
+        en: {
+          q: "Expand BCD:",
+          hint: "Binary Coded Decimal.",
+          exp: "BCD stands for Binary Coded Decimal."
+        },
+        opts: {
+          ta: ["Binary Coded Decoder", "Basic Coded Decimal", "Binary Coded Decimal", "Beginners Coded Decimal"],
+          en: ["Binary Coded Decoder", "Basic Coded Decimal", "Binary Coded Decimal", "Beginners Coded Decimal"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD6", ans: 0,
+        ta: {
+          q: "EBCDIC -ன் விரிவாக்கம்:",
+          hint: "Extended Binary Coded Decimal Interchange Code.",
+          exp: "EBCDIC என்பதன் விரிவாக்கம் Extended Binary Coded Decimal Interchange Code ஆகும்."
+        },
+        en: {
+          q: "Expand EBCDIC:",
+          hint: "Extended Binary Coded Decimal Interchange Code.",
+          exp: "EBCDIC stands for Extended Binary Coded Decimal Interchange Code."
+        },
+        opts: {
+          ta: ["Extended Binary Coded Decimal Interchange Code", "Extended Binary Coded Internet Code", "Example Binary Coded Decimal Interchange Code", "Extended Binary Coded Information Code"],
+          en: ["Extended Binary Coded Decimal Interchange Code", "Extended Binary Coded Internet Code", "Example Binary Coded Decimal Interchange Code", "Extended Binary Coded Information Code"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD7", ans: 1,
+        ta: {
+          q: "ISCII -ன் விரிவாக்கம்:",
+          hint: "Indian Standard Code for Information Interchange.",
+          exp: "ISCII என்பதன் விரிவாக்கம் Indian Standard Code for Information Interchange ஆகும்."
+        },
+        en: {
+          q: "Expand ISCII:",
+          hint: "Indian Standard Code for Information Interchange.",
+          exp: "ISCII stands for Indian Standard Code for Information Interchange."
+        },
+        opts: {
+          ta: ["International Standard Code for Information Interchange", "Indian Standard Code for Information Interchange", "Indian School Code for Information Interchange", "Indian Society Code for Information Interchange"],
+          en: ["International Standard Code for Information Interchange", "Indian Standard Code for Information Interchange", "Indian School Code for Information Interchange", "Indian Society Code for Information Interchange"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD8", ans: 0,
+        ta: {
+          q: "இடைவெளிக்கான (Blank space) ASCII குறியீடு:",
+          hint: "Space character ASCII value is 32.",
+          exp: "இடைவெளிக்கான (Space) ASCII குறியீட்டு மதிப்பு 32 ஆகும்."
+        },
+        en: {
+          q: "ASCII value for blank space is:",
+          hint: "32.",
+          exp: "The ASCII code for a blank space is 32."
+        },
+        opts: {
+          ta: ["32", "42", "48", "28"],
+          en: ["32", "42", "48", "28"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD9", ans: 2,
+        ta: {
+          q: "சுழியத்தின் (0) ASCII குறியீடு:",
+          hint: "'0' முதல் '9' வரை 48 முதல் 57 வரை.",
+          exp: "சுழியத்தின் (0) ASCII குறியீட்டு மதிப்பு 48 ஆகும்."
+        },
+        en: {
+          q: "ASCII value for zero (0) is:",
+          hint: "Digits 0–9 have ASCII values 48–57.",
+          exp: "The ASCII code for zero (0) is 48."
+        },
+        opts: {
+          ta: ["32", "42", "48", "28"],
+          en: ["32", "42", "48", "28"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD10", ans: 0,
+        ta: {
+          q: "ஆங்கில சிறிய எழுத்துக்களுக்கான (a–z) ASCII குறியீட்டு மதிப்புகள்:",
+          hint: "'a' = 97 முதல் 'z' = 122 வரை.",
+          exp: "ஆங்கில சிறிய எழுத்துக்களுக்கான (a–z) ASCII மதிப்புகள் 97 முதல் 122 வரை ஆகும்."
+        },
+        en: {
+          q: "ASCII values for lowercase English alphabets (a–z):",
+          hint: "97 to 122.",
+          exp: "ASCII values for lowercase English letters (a–z) range from 97 to 122."
+        },
+        opts: {
+          ta: ["97 முதல் 122 வரை", "87 முதல் 112 வரை", "65 முதல் 90 வரை", "85 முதல் 110 வரை"],
+          en: ["97 to 122", "87 to 112", "65 to 90", "85 to 110"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD11", ans: 2,
+        ta: {
+          q: "ஆங்கில பெரிய எழுத்துக்களின் (A–Z) ASCII குறியீட்டு மதிப்புகள்:",
+          hint: "'A' = 65 முதல் 'Z' = 90 வரை.",
+          exp: "ஆங்கில பெரிய எழுத்துக்களின் (A–Z) ASCII மதிப்புகள் 65 முதல் 90 வரை ஆகும்."
+        },
+        en: {
+          q: "ASCII values for uppercase English alphabets (A–Z):",
+          hint: "65 to 90.",
+          exp: "ASCII values for uppercase English letters (A–Z) range from 65 to 90."
+        },
+        opts: {
+          ta: ["97 முதல் 122 வரை", "87 முதல் 112 வரை", "65 முதல் 90 வரை", "85 முதல் 110 வரை"],
+          en: ["97 to 122", "87 to 112", "65 to 90", "85 to 110"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD12", ans: 1,
+        ta: {
+          q: "MSB என்பது:",
+          hint: "Most Significant Bit.",
+          exp: "MSB என்பதன் விரிவாக்கம் Most Significant Bit (மிகு மதிப்பு பிட்) ஆகும்."
+        },
+        en: {
+          q: "MSB stands for:",
+          hint: "Most Significant Bit.",
+          exp: "MSB stands for Most Significant Bit."
+        },
+        opts: {
+          ta: ["Most Significant Byte", "Most Significant Bit", "Most Simple Bit", "Most Successful Bit"],
+          en: ["Most Significant Byte", "Most Significant Bit", "Most Simple Bit", "Most Successful Bit"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-ADD13", ans: 3,
+        ta: {
+          q: "LSB என்பது:",
+          hint: "Least Significant Bit.",
+          exp: "LSB என்பதன் விரிவாக்கம் Least Significant Bit (குறை மதிப்பு பிட்) ஆகும்."
+        },
+        en: {
+          q: "LSB stands for:",
+          hint: "Least Significant Bit.",
+          exp: "LSB stands for Least Significant Bit."
+        },
+        opts: {
+          ta: ["Least Successful Bit", "Linear Significant Bit", "Least Simple Bit", "Least Significant Bit"],
+          en: ["Least Successful Bit", "Linear Significant Bit", "Least Simple Bit", "Least Significant Bit"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-BB1", ans: 1,
+        ta: {
+          q: "இவற்றுள் எது, ஒன்று அல்லது அதற்கு மேற்பட்ட சமிஞ்ஞைகளில் இயங்கும் ஒரு அடிப்படை மின்னணு சுற்றாகும்?",
+          hint: "Gate (வாயில்) என்பது அடிப்படை மின்னணு சுற்று.",
+          exp: "வாயில் (Gate) என்பது ஒன்று அல்லது அதற்கு மேற்பட்ட உள்ளீடு சமிஞ்ஞைகளில் இயங்கி ஒரு வெளியீட்டைத் தரும் அடிப்படை மின்னணு சுற்றாகும்."
+        },
+        en: {
+          q: "Which is a basic electronic circuit which operates on one or more signals?",
+          hint: "Gate.",
+          exp: "A Gate is a basic electronic circuit that operates on one or more signals to produce an output signal."
+        },
+        opts: {
+          ta: ["பூலியன் இயற்கணிதம்", "வாயில்", "அடிப்படை வாயில்கள்", "தருவிக்கப்பட்ட வாயில்கள்"],
+          en: ["Boolean algebra", "Gate", "Fundamental gates", "Derived gates"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-BB2", ans: 2,
+        ta: {
+          q: "இவற்றுள் எந்த வாயில் தருக்க தலைகீழி (Logical Inverter) என்று அழைக்கப்படுகிறது?",
+          hint: "NOT வாயில் உள்ளீட்டைத் தலைகீழாக மாற்றும்.",
+          exp: "NOT வாயில் உள்ளீட்டைத் தலைகீழாக மாற்றுவதால் தருக்க தலைகீழி (Logical Inverter) என அழைக்கப்படுகிறது."
+        },
+        en: {
+          q: "Which gate is called as the logical inverter?",
+          hint: "NOT gate inverts the input.",
+          exp: "The NOT gate is called the logical inverter."
+        },
+        opts: {
+          ta: ["AND", "OR", "NOT", "XNOR"],
+          en: ["AND", "OR", "NOT", "XNOR"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-BB3", ans: 0,
+        ta: {
+          q: "A + A = ?",
+          hint: "தன்னடுக்கு விதி (Idempotent Law): A + A = A.",
+          exp: "பூலியன் இயற்கணித விதிப்படி A + A = A ஆகும்."
+        },
+        en: {
+          q: "A + A = ?",
+          hint: "Idempotent law: A + A = A.",
+          exp: "By Boolean Idempotent law, A + A = A."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-BB4", ans: 0,
+        ta: {
+          q: "NOR வாயில் எதன் இணைப்பாக உள்ளது?",
+          hint: "NOT + OR = NOT(OR).",
+          exp: "NOR வாயில் என்பது OR வாயிலுடன் NOT வாயில் இணைந்ததாகும்: NOT(OR)."
+        },
+        en: {
+          q: "NOR is a combination of?",
+          hint: "NOT(OR).",
+          exp: "NOR gate is a combination of NOT(OR)."
+        },
+        opts: {
+          ta: ["NOT(OR)", "NOT(AND)", "NOT(NOT)", "NOT(NOR)"],
+          en: ["NOT(OR)", "NOT(AND)", "NOT(NOT)", "NOT(NOR)"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-BB5", ans: 1,
+        ta: {
+          q: "NAND பொதுமைவாயில் என்பது _______ வாயில் எனப்படும்.",
+          hint: "அடிப்படை வாயில்களிலிருந்து தருவிக்கப்பட்ட வாயில் (Derived gate).",
+          exp: "NAND என்பது அடிப்படை வாயில்களிலிருந்து உருவாக்கப்பட்ட தருவிக்கப்பட்ட வாயில் (Derived gate) ஆகும்."
+        },
+        en: {
+          q: "NAND is called as _______ Gate.",
+          hint: "Derived gate.",
+          exp: "NAND universal gate is a Derived gate."
+        },
+        opts: {
+          ta: ["அடிப்படை வாயில்", "தருவிக்கப்பட்ட வாயில்", "தருக்க வாயில்", "மின்னணு வாயில்"],
+          en: ["Fundamental Gate", "Derived Gate", "Logical Gate", "Electronic Gate"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD1", ans: 2,
+        ta: {
+          q: "பூலியன் இயற்கணித அடிப்படைக் கொள்கைகளை வகுத்தவர்:",
+          hint: "ஜார்ஜ் பூல் (George Boole).",
+          exp: "பூலியன் இயற்கணிதத்தின் அடிப்படைக் கொள்கைகளை வகுத்தவர் George Boole ஆவார்."
+        },
+        en: {
+          q: "Who formulated the basic principles of Boolean Algebra?",
+          hint: "George Boole.",
+          exp: "George Boole formulated the basic principles of Boolean Algebra."
+        },
+        opts: {
+          ta: ["Boole George", "Robert Boole", "George Boole", "Boole Robert"],
+          en: ["Boole George", "Robert Boole", "George Boole", "Boole Robert"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD2", ans: 0,
+        ta: {
+          q: "தருக்க மாறிலிகள் (Logical constants):",
+          hint: "0 மற்றும் 1.",
+          exp: "பூலியன் இயற்கணிதத்தில் தருக்க மாறிலிகள் 0 மற்றும் 1 ஆகும்."
+        },
+        en: {
+          q: "The logical constants are:",
+          hint: "0 and 1.",
+          exp: "The logical constants in Boolean algebra are 0 and 1."
+        },
+        opts: {
+          ta: ["0, 1", "-1, 0", "-1, 1", "-1, -2"],
+          en: ["0, 1", "-1, 0", "-1, 1", "-1, -2"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD3", ans: 1,
+        ta: {
+          q: "தருக்க மாறிலிகளில் பொய் (False) என்பதைக் குறிப்பது:",
+          hint: "0 என்பது பொய் (False).",
+          exp: "தருக்க மாறிலிகளில் 0 என்பது பொய் (False) என்பதைக் குறிக்கிறது."
+        },
+        en: {
+          q: "In logical constants, False is represented by:",
+          hint: "0.",
+          exp: "In Boolean logic, 0 represents False."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD4", ans: 2,
+        ta: {
+          q: "தருக்க மாறிலிகளில் மெய் (True) என்பதைக் குறிப்பது:",
+          hint: "1 என்பது மெய் (True).",
+          exp: "தருக்க மாறிலிகளில் 1 என்பது மெய் (True) என்பதைக் குறிக்கிறது."
+        },
+        en: {
+          q: "In logical constants, True is represented by:",
+          hint: "1.",
+          exp: "In Boolean logic, 1 represents True."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD5", ans: 0,
+        ta: {
+          q: "A + 0 = ?",
+          hint: "சமனி விதி (Identity law): A + 0 = A.",
+          exp: "பூலியன் விதிப்படி A + 0 = A ஆகும்."
+        },
+        en: {
+          q: "A + 0 = ?",
+          hint: "Identity law: A + 0 = A.",
+          exp: "By Boolean Identity law, A + 0 = A."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD6", ans: 0,
+        ta: {
+          q: "A . 1 = ?",
+          hint: "சமனி விதி (Identity law): A . 1 = A.",
+          exp: "பூலியன் விதிப்படி A . 1 = A ஆகும்."
+        },
+        en: {
+          q: "A . 1 = ?",
+          hint: "Identity law: A . 1 = A.",
+          exp: "By Boolean Identity law, A . 1 = A."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD7", ans: 1,
+        ta: {
+          q: "A . Ā = ?",
+          hint: "நிரப்பு விதி (Complement law): A . Ā = 0.",
+          exp: "பூலியன் நிரப்பு விதிப்படி A . Ā = 0 ஆகும்."
+        },
+        en: {
+          q: "A . Ā = ?",
+          hint: "Complement law: A . Ā = 0.",
+          exp: "By Boolean Complement law, A . Ā = 0."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD8", ans: 2,
+        ta: {
+          q: "A + Ā = ?",
+          hint: "நிரப்பு விதி (Complement law): A + Ā = 1.",
+          exp: "பூலியன் நிரப்பு விதிப்படி A + Ā = 1 ஆகும்."
+        },
+        en: {
+          q: "A + Ā = ?",
+          hint: "Complement law: A + Ā = 1.",
+          exp: "By Boolean Complement law, A + Ā = 1."
+        },
+        opts: {
+          ta: ["A", "0", "1", "Ā"],
+          en: ["A", "0", "1", "Ā"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD9", ans: 0,
+        ta: {
+          q: "AND தருக்க செயற்பாட்டின் குறி:",
+          hint: "புள்ளி (.) குறி.",
+          exp: "AND தருக்க செயற்பாட்டின் குறி புள்ளி (.) ஆகும்."
+        },
+        en: {
+          q: "Symbol for AND logical operation:",
+          hint: "Dot (.).",
+          exp: "The symbol for AND logical operation is a dot (.)."
+        },
+        opts: {
+          ta: ["(.) புள்ளி", "(+) கூட்டல் குறி", "மேல்கோடு", "(-) கழித்தல் குறி"],
+          en: ["(.) Dot", "(+) Plus", "Overbar", "(-) Minus"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD10", ans: 1,
+        ta: {
+          q: "OR தருக்க செயற்பாட்டின் குறி:",
+          hint: "கூட்டல் (+) குறி.",
+          exp: "OR தருக்க செயற்பாட்டின் குறி கூட்டல் (+) ஆகும்."
+        },
+        en: {
+          q: "Symbol for OR logical operation:",
+          hint: "Plus (+).",
+          exp: "The symbol for OR logical operation is plus (+)."
+        },
+        opts: {
+          ta: ["(.) புள்ளி", "(+) கூட்டல் குறி", "மேல்கோடு", "(-) கழித்தல் குறி"],
+          en: ["(.) Dot", "(+) Plus", "Overbar", "(-) Minus"]
+        }
+      },
+      {
+        unit: "ch2", code: "CH2-P2-ADD11", ans: 2,
+        ta: {
+          q: "NOT தருக்க செயற்பாட்டின் குறி:",
+          hint: "மேல்கோடு (Overbar / Ā).",
+          exp: "NOT தருக்க செயற்பாட்டின் குறி மேல்கோடு (Overbar) ஆகும்."
+        },
+        en: {
+          q: "Symbol for NOT logical operation:",
+          hint: "Overbar (Ā).",
+          exp: "The symbol for NOT logical operation is an Overbar."
+        },
+        opts: {
+          ta: ["(.) புள்ளி", "(+) கூட்டல் குறி", "மேல்கோடு", "(-) கழித்தல் குறி"],
+          en: ["(.) Dot", "(+) Plus", "Overbar", "(-) Minus"]
+        }
+      },
+
+      // ==================== CHAPTER 3 (14) ====================
+      {
+        unit: "ch3", code: "CH3-BB1", ans: 3,
+        ta: {
+          q: "பின்வருவனவற்றுள் எது கணிப்பொறியின் மூளை என அழைக்கப்படுகிறது?",
+          hint: "நுண்செயலி (Microprocessor / CPU).",
+          exp: "நுண்செயலி (Microprocessor) கணிப்பொறியின் மூளை என அழைக்கப்படுகிறது."
+        },
+        en: {
+          q: "Which of the following is said to be the brain of a computer?",
+          hint: "Microprocessor.",
+          exp: "Microprocessor is called the brain of a computer."
+        },
+        opts: {
+          ta: ["உள்ளீட்டுச் சாதனங்கள்", "வெளியீட்டுச் சாதனங்கள்", "நினைவகம்", "நுண்செயலி"],
+          en: ["Input devices", "Output devices", "Memory device", "Microprocessor"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB2", ans: 2,
+        ta: {
+          q: "பின்வருவனவற்றுள் எது நுண்செயலியின் பாகம் அல்ல?",
+          hint: "ALU, Control Unit, Registers ஆகியவை நுண்செயலியின் பாகங்கள்; கேஷ் நினைவகம் தனி அதிவேக நினைவகம்.",
+          exp: "கேஷ் நினைவகம் (Cache memory) நுண்செயலியின் உள்ளமை பாகம் அல்ல (ALU, கட்டுப்பாட்டகம், பதிவேடுகள் நுண்செயலியின் பாகங்கள்)."
+        },
+        en: {
+          q: "Which of the following is not the part of a microprocessor unit?",
+          hint: "ALU, Control unit, and Registers are parts of CPU; Cache memory is not.",
+          exp: "Cache memory is not a core part of the microprocessor unit."
+        },
+        opts: {
+          ta: ["கணித ஏரணச் செயலகம்", "கட்டுப்பாட்டகம்", "கேஷ் நினைவகம்", "பதிவேடு"],
+          en: ["ALU", "Control unit", "Cache memory", "Register"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB3", ans: 3,
+        ta: {
+          q: "எத்தனை பிட்டுகள் ஒரு வேர்டை கட்டமைக்கும்?",
+          hint: "அது பயன்படுத்தப்படும் செயலியைப் (Processor) பொறுத்தது (8, 16, 32 அல்லது 64 பிட்டுகள்).",
+          exp: "ஒரு வேர்டின் அளவு பயன்படுத்தப்படும் செயலியைப் பொறுத்து அமையும்."
+        },
+        en: {
+          q: "How many bits constitute a word?",
+          hint: "It depends on the processor architecture.",
+          exp: "The number of bits in a word is determined by the processor used."
+        },
+        opts: {
+          ta: ["8", "16", "32", "பயன்படுத்தப்படும் செயலியைப் பொருத்தது"],
+          en: ["8", "16", "32", "Determined by the processor used"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB4", ans: 2,
+        ta: {
+          q: "பின்வரும் எந்த சாதனம், நினைவக முகவரி பதிவேட்டில் முகவரியைக் குறிக்கும் போது அதன் இருப்பிடத்தை அடையாளம் காட்டும்?",
+          hint: "டிகோடர் (Decoder).",
+          exp: "டிகோடர் (Decoder) நினைவக முகவரி பதிவேட்டில் உள்ள முகவரியின் இருப்பிடத்தை அடையாளம் காட்டும்."
+        },
+        en: {
+          q: "Which of the following device identifies the location when address is placed in the memory address register?",
+          hint: "Decoder.",
+          exp: "Decoder identifies the memory location when an address is placed in the MAR."
+        },
+        opts: {
+          ta: ["லோகேட்டர் (Locator)", "என்கோடர் (Encoder)", "டிகோடர் (Decoder)", "மல்டி ஃபிளக்சர் (Multiplexer)"],
+          en: ["Locator", "Encoder", "Decoder", "Multiplexer"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB5", ans: 2,
+        ta: {
+          q: "பின்வருவனவற்றுள் எது ஒரு CISC செயலி ஆகும்?",
+          hint: "AMD K6 (மற்றும் Intel 386, 486, Pentium).",
+          exp: "AMD K6 என்பது ஒரு CISC (Complex Instruction Set Computers) செயலி ஆகும்."
+        },
+        en: {
+          q: "Which of the following is a CISC processor?",
+          hint: "AMD K6.",
+          exp: "AMD K6 is an example of a CISC processor."
+        },
+        opts: {
+          ta: ["Intel P6", "Pentium III", "AMD K6", "Pentium IV"],
+          en: ["Intel P6", "Pentium III", "AMD K6", "Pentium IV"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB6", ans: 2,
+        ta: {
+          q: "எது வேகமாக செயல்படும் நினைவகம் ஆகும்?",
+          hint: "கேஷ் நினைவகம் (Cache memory).",
+          exp: "கேஷ் நினைவகம் (Cache memory) மிகவும் வேகமாக செயல்படும் நினைவகமாகும்."
+        },
+        en: {
+          q: "Which is the fastest memory?",
+          hint: "Cache memory.",
+          exp: "Cache memory is the fastest memory among the given options."
+        },
+        opts: {
+          ta: ["வன் வட்டு", "முதன்மை நினைவகம்", "கேஷ் நினைவகம்", "புளு-ரே நினைவகம்"],
+          en: ["Hard disk", "Main memory", "Cache memory", "Blue-Ray disc"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB7", ans: 2,
+        ta: {
+          q: "ஒரு 8 - பிட் நினைவக பாட்டை உள்ள செயலி எத்தனை நினைவக இடங்களை அடையாளம் காணும்?",
+          hint: "2⁸ = 256 நினைவக இடங்கள்.",
+          exp: "8-பிட் நினைவக பாட்டை கொண்ட செயலி 2⁸ = 256 நினைவக இடங்களை அடையாளம் காணும்."
+        },
+        en: {
+          q: "How many memory locations are identified by a processor with 8 bits address bus at a time?",
+          hint: "2⁸ = 256.",
+          exp: "An 8-bit address bus can identify 2⁸ = 256 memory locations."
+        },
+        opts: {
+          ta: ["28", "1024", "256", "8000"],
+          en: ["28", "1024", "256", "8000"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB8", ans: 0,
+        ta: {
+          q: "ஒற்றை பக்க மற்றும் ஒற்றை அடுக்கு 12 செ.மீ விட்டம் உள்ள DVD-யின் மொத்த கொள்ளளவு எவ்வளவு?",
+          hint: "4.7 GB.",
+          exp: "ஒற்றை பக்க, ஒற்றை அடுக்கு 12 செ.மீ DVD-யின் கொள்ளளவு 4.7 GB ஆகும்."
+        },
+        en: {
+          q: "What is the capacity of 12cm diameter DVD with single sided and single layer?",
+          hint: "4.7 GB.",
+          exp: "A single-sided, single-layer 12 cm DVD has a storage capacity of 4.7 GB."
+        },
+        opts: {
+          ta: ["4.7 GB", "5.5 GB", "7.8 GB", "2.2 GB"],
+          en: ["4.7 GB", "5.5 GB", "7.8 GB", "2.2 GB"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB9", ans: 2,
+        ta: {
+          q: "CD-யின் குறைந்த அளவிலான தரவின் அளவு யாது?",
+          hint: "பிட்ஸ் (Pits).",
+          exp: "CD-யில் தரவுகள் நுண்ணிய பள்ளங்களான பிட்ஸ் (Pits) வடிவில் சேமிக்கப்படுகின்றன."
+        },
+        en: {
+          q: "What is the smallest size of data represented in a CD?",
+          hint: "Pits.",
+          exp: "Data in a CD is represented as tiny indentations called Pits."
+        },
+        opts: {
+          ta: ["தொகுதி", "பகுதி", "பிட்ஸ் (Pits)", "தடங்கள்"],
+          en: ["Blocks", "Sectors", "Pits", "Tracks"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-BB10", ans: 3,
+        ta: {
+          q: "கணிப்பொறியின் திரைச்சாதனத்தை இணைக்க உதவும் தொடர்பு சாதனம் (Port) எது?",
+          hint: "VGA தொடர்பு முகம்.",
+          exp: "திரையகத்தை (Monitor) கணிப்பொறியுடன் இணைக்க VGA தொடர்பு சாதனம் பயன்படுகிறது."
+        },
+        en: {
+          q: "Display devices are connected to the computer through:",
+          hint: "VGA connector.",
+          exp: "Display devices are connected to the computer through the VGA connector."
+        },
+        opts: {
+          ta: ["USB", "PS/2", "SCSI", "VGA"],
+          en: ["USB", "PS/2", "SCSI", "VGA"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-ADD1", ans: 1,
+        ta: {
+          q: "_______ என்ற முதல் பொதுப்பயன் நுண்செயலியை இண்டெல் (Intel) என்ற நிறுவனம் உருவாக்கியது.",
+          hint: "Intel 4004.",
+          exp: "1971-ல் இண்டெல் நிறுவனம் 4004 என்ற முதல் பொதுப்பயன் நுண்செயலியை உருவாக்கியது."
+        },
+        en: {
+          q: "Intel developed the first general-purpose microprocessor called _______.",
+          hint: "Intel 4004.",
+          exp: "Intel developed the first general-purpose microprocessor named 4004."
+        },
+        opts: {
+          ta: ["1011", "4004", "0386", "0486"],
+          en: ["1011", "4004", "0386", "0486"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-ADD2", ans: 0,
+        ta: {
+          q: "RISC என்பது:",
+          hint: "Reduced Instruction Set Computers.",
+          exp: "RISC என்பதன் விரிவாக்கம் Reduced Instruction Set Computers ஆகும்."
+        },
+        en: {
+          q: "RISC stands for:",
+          hint: "Reduced Instruction Set Computers.",
+          exp: "RISC stands for Reduced Instruction Set Computers."
+        },
+        opts: {
+          ta: ["Reduced Instruction Set Computers", "Reduced Information Set Computers", "Random Instruction Set Computers", "Reduced Informal System Computers"],
+          en: ["Reduced Instruction Set Computers", "Reduced Information Set Computers", "Random Instruction Set Computers", "Reduced Informal System Computers"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-ADD3", ans: 2,
+        ta: {
+          q: "CISC என்பது:",
+          hint: "Complex Instruction Set Computers.",
+          exp: "CISC என்பதன் விரிவாக்கம் Complex Instruction Set Computers ஆகும்."
+        },
+        en: {
+          q: "CISC stands for:",
+          hint: "Complex Instruction Set Computers.",
+          exp: "CISC stands for Complex Instruction Set Computers."
+        },
+        opts: {
+          ta: ["Complete Instruction Set Computers", "Complex Instruction Set Calculators", "Complex Instruction Set Computers", "Complete Instruction Set Calculators"],
+          en: ["Complete Instruction Set Computers", "Complex Instruction Set Calculators", "Complex Instruction Set Computers", "Complete Instruction Set Calculators"]
+        }
+      },
+      {
+        unit: "ch3", code: "CH3-ADD4", ans: 1,
+        ta: {
+          q: "பின்வருவனவற்றில் எது RISC செயலி அல்ல?",
+          hint: "AMD K6 என்பது CISC செயலி; மற்றவை RISC செயலிகள்.",
+          exp: "AMD K6 ஒரு CISC செயலி என்பதால் அது RISC செயலி அல்ல."
+        },
+        en: {
+          q: "Which of the following is NOT a RISC processor?",
+          hint: "AMD K6 is a CISC processor.",
+          exp: "AMD K6 is a CISC processor, not a RISC processor."
+        },
+        opts: {
+          ta: ["Pentium IV", "AMD K6", "Intel P6", "Pentium II"],
+          en: ["Pentium IV", "AMD K6", "Intel P6", "Pentium II"]
+        }
+      },
+
+      // ==================== CHAPTER 4 (16) ====================
+      {
+        unit: "ch4", code: "CH4-BB1", ans: 2,
+        ta: {
+          q: "இயக்க அமைப்பானது (Operating System) _______",
+          hint: "System software (அமைப்பு மென்பொருள்).",
+          exp: "இயக்க அமைப்பு என்பது ஒரு அமைப்பு மென்பொருள் (System Software) ஆகும்."
+        },
+        en: {
+          q: "Operating system is a _______",
+          hint: "System Software.",
+          exp: "Operating system is a System Software."
+        },
+        opts: {
+          ta: ["பயன்பாட்டு மென்பொருள்", "வன்பொருள்", "அமைப்பு மென்பொருள்", "உபகரணம்"],
+          en: ["Application Software", "Hardware", "System Software", "Component"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB2", ans: 3,
+        ta: {
+          q: "இயக்க அமைப்புகளின் பயன்பாட்டைக் கண்டறியவும்:",
+          hint: "பயனர் தொடர்பு, I/O கட்டுப்பாடு, நினைவக மேலாண்மை அனைத்தும்.",
+          exp: "இயக்க அமைப்பு பயனர் தொடர்பு, I/O சாதனக் கட்டுப்பாடு மற்றும் முதன்மை நினைவக மேலாண்மை ஆகிய அனைத்தையும் செய்கிறது."
+        },
+        en: {
+          q: "Identify the usage of Operating Systems:",
+          hint: "All of the above.",
+          exp: "Operating systems facilitate user interaction, control I/O devices, and manage main memory."
+        },
+        opts: {
+          ta: ["மனித மற்றும் கணினி இடையே எளிதாக தொடர்பு", "உள்ளீடு மற்றும் வெளியீடு சாதனங்கள் கட்டுப்படுத்தும்", "முதன்மை நினைவகத்தை மேலாண்மை செய்ய", "இவை அனைத்தும்"],
+          en: ["Easy interaction between the human and computer", "Starting computer operation automatically when power is turned on (I/O control)", "Loading & scheduling users program (Memory management)", "All of the above"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB3", ans: 3,
+        ta: {
+          q: "பின்வருவனவற்றுள் எது இயக்க அமைப்பின் செயல்பாடு அல்ல?",
+          hint: "நிரல்பெயர்ப்பி சூழல் (Compiler environment) இயக்க அமைப்பின் செயல்பாடு அல்ல.",
+          exp: "செயல்முறை, நினைவகம் மற்றும் பாதுகாப்பு மேலாண்மை ஆகியவை இயக்க அமைப்பின் செயல்பாடுகள்; நிரல்பெயர்ப்பி சூழல் அல்ல."
+        },
+        en: {
+          q: "Which of the following is not a function of an Operating System?",
+          hint: "Compiler environment.",
+          exp: "Compiler environment is not a function of an Operating System."
+        },
+        opts: {
+          ta: ["செயல்முறை மேலாண்மை", "நினைவக மேலாண்மை", "பாதுகாப்பு மேலாண்மை", "நிரல்பெயர்ப்பி சூழல்"],
+          en: ["Process Management", "Memory Management", "Security management", "Complier Environment"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB4", ans: 0,
+        ta: {
+          q: "பின்வரும் எந்த இயக்க அமைப்பில் வணிக ரீதியாக உரிமம் பெற்ற இயக்க அமைப்பாகும்?",
+          hint: "விண்டோஸ் (Windows).",
+          exp: "விண்டோஸ் (Windows) வணிக ரீதியாக உரிமம் பெற்ற இயக்க அமைப்பாகும்; உபுண்டு, பெடோரா திறந்த மூல மென்பொருள்கள்."
+        },
+        en: {
+          q: "Which of the following OS is a commercially licensed Operating system?",
+          hint: "Windows.",
+          exp: "Windows is a commercially licensed Operating System."
+        },
+        opts: {
+          ta: ["விண்டோஸ்", "உபுண்டு", "பெடோரா", "ரெட்ஹெட்"],
+          en: ["Windows", "UBUNTU", "FEDORA", "REDHAT"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB5", ans: 3,
+        ta: {
+          q: "பின்வரும் இயக்க அமைப்புகளில் மொபைல் சாதனங்களை ஆதரிப்பது எது?",
+          hint: "iOS (Apple மொபைல் இயக்க அமைப்பு).",
+          exp: "iOS என்பது மொபைல் சாதனங்களை ஆதரிக்கும் இயக்க அமைப்பாகும்."
+        },
+        en: {
+          q: "Which of the following Operating systems support Mobile Devices?",
+          hint: "iOS.",
+          exp: "iOS supports mobile devices."
+        },
+        opts: {
+          ta: ["விண்டோஸ்", "லினக்ஸ்", "டாஸ்", "iOS"],
+          en: ["Windows 7", "Linux", "BOSS", "iOS"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB6", ans: 3,
+        ta: {
+          q: "கோப்பு மேலாண்மை எவற்றை நிர்வகிக்கிறது?",
+          hint: "கோப்புகள், கோப்புறைகள், அடைவு அமைப்புகள் அனைத்தும்.",
+          exp: "கோப்பு மேலாண்மை கோப்புகள், கோப்புறைகள் மற்றும் அடைவு அமைப்புகள் அனைத்தையும் நிர்வகிக்கிறது."
+        },
+        en: {
+          q: "File Management manages:",
+          hint: "Files, Folders, Directory systems.",
+          exp: "File Management manages Files, Folders, and Directory systems."
+        },
+        opts: {
+          ta: ["கோப்புகள்", "கோப்புறைகள்", "அடைவு அமைப்புகள்", "இவை அனைத்தும்"],
+          en: ["Files", "Folders", "Directory systems", "All the Above"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB7", ans: 0,
+        ta: {
+          q: "ஊடாடு இயக்க அமைப்பு (Interactive Operating System) வழங்கும் வசதி:",
+          hint: "வரைகலை பயனர் இடைமுகம் (GUI).",
+          exp: "ஊடாடு இயக்க அமைப்பு வரைகலை பயனர் இடைமுகத்தை (GUI) வழங்குகிறது."
+        },
+        en: {
+          q: "Interactive Operating System provides:",
+          hint: "Graphics User Interface (GUI).",
+          exp: "Interactive Operating System provides Graphics User Interface (GUI)."
+        },
+        opts: {
+          ta: ["வரைகலை பயனர் இடைமுகம் (GUI)", "தரவு விநியோகம்", "பாதுகாப்பு மேலாண்மை", "உண்மையான நேரம் செயலாக்க"],
+          en: ["Graphics User Interface (GUI)", "Data Distribution", "Security Management", "Real Time Processing"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB8", ans: 2,
+        ta: {
+          q: "ஒற்றை பயனர் இயக்க அமைப்பிற்கு எடுத்துக்காட்டு:",
+          hint: "MS-DOS.",
+          exp: "MS-DOS என்பது ஒற்றை பயனர் (Single User) இயக்க அமைப்பிற்கு எடுத்துக்காட்டாகும்."
+        },
+        en: {
+          q: "An example for single task operating system is:",
+          hint: "MS-DOS.",
+          exp: "MS-DOS is an example of a single-user/single-task operating system."
+        },
+        opts: {
+          ta: ["லினக்ஸ்", "விண்டோஸ்", "MS DOS", "யுனிக்ஸ்"],
+          en: ["Linux", "Windows", "MS-DOS", "Unix"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-BB9", ans: 0,
+        ta: {
+          q: "லினக்ஸ் எந்த வகை கோப்பு மேலாண்மையை பயன்படுத்துகிறது?",
+          hint: "ext2.",
+          exp: "லினக்ஸ் இயக்க அமைப்பு ext2 கோப்பு மேலாண்மை அமைப்பைப் பயன்படுத்துகிறது."
+        },
+        en: {
+          q: "The File management system used by Linux is:",
+          hint: "ext2.",
+          exp: "Linux uses the ext2 file management system."
+        },
+        opts: {
+          ta: ["ext2", "NTFS", "FAT", "NFTS"],
+          en: ["ext2", "NTFS", "FAT", "NFTS"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD1", ans: 1,
+        ta: {
+          q: "_______ என்பது கணிப்பொறியில் ஒரு குறிப்பிட்ட பணியைச் செய்வதற்கான கட்டளைகளின் தொகுப்பாகும்.",
+          hint: "மென்பொருள் (Software).",
+          exp: "மென்பொருள் (Software) என்பது கணிப்பொறியில் குறிப்பிட்ட பணியைச் செய்வதற்கான கட்டளைகளின் தொகுப்பாகும்."
+        },
+        en: {
+          q: "_______ is a set of instructions to perform a specific task on a computer.",
+          hint: "Software.",
+          exp: "Software is a set of instructions to perform a specific task on a computer."
+        },
+        opts: {
+          ta: ["வன்பொருள்", "மென்பொருள்", "நிரல்", "கூற்றுகள்"],
+          en: ["Hardware", "Software", "Program", "Statements"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD2", ans: 0,
+        ta: {
+          q: "எம்.எஸ். வேர்டு (MS-Word), VLC பிளேயர் ஆகியன:",
+          hint: "பயன்பாட்டு மென்பொருள்கள் (Application software).",
+          exp: "MS-Word மற்றும் VLC Player ஆகியன பயன்பாட்டு மென்பொருள்கள் ஆகும்."
+        },
+        en: {
+          q: "MS-Word and VLC Player are examples of:",
+          hint: "Application software.",
+          exp: "MS-Word and VLC Player are Application software."
+        },
+        opts: {
+          ta: ["பயன்பாட்டு மென்பொருள்கள்", "அமைப்பு மென்பொருள்கள்", "தரவுத்தளங்கள்", "வன்பொருள்கள்"],
+          en: ["Application software", "System software", "Databases", "Hardware"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD3", ans: 1,
+        ta: {
+          q: "வன்பொருள்கள் மற்றும் பயன்பாட்டு மென்பொருள்களை இயக்குவதற்கு வடிவமைக்கப்பட்ட ஒரு கணிப்பொறி நிரலாகும்:",
+          hint: "அமைப்பு மென்பொருள்கள் (System software).",
+          exp: "அமைப்பு மென்பொருள் வன்பொருள் மற்றும் பயன்பாட்டு மென்பொருள்களை இயக்குவதற்கு வடிவமைக்கப்பட்டுள்ளது."
+        },
+        en: {
+          q: "A computer program designed to run hardware and application programs is:",
+          hint: "System software.",
+          exp: "System software is designed to run hardware and application programs."
+        },
+        opts: {
+          ta: ["பயன்பாட்டு மென்பொருள்கள்", "அமைப்பு மென்பொருள்கள்", "தரவுத்தளங்கள்", "வன்பொருள்கள்"],
+          en: ["Application software", "System software", "Databases", "Hardware"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD4", ans: 1,
+        ta: {
+          q: "நிரல் பெயர்ப்பி (Compiler) பின்வரும் எந்தவகை மென்பொருளைச் சார்ந்தது?",
+          hint: "அமைப்பு மென்பொருள்கள் (System software).",
+          exp: "நிரல் பெயர்ப்பி (Compiler) என்பது அமைப்பு மென்பொருள் வகையைச் சார்ந்தது."
+        },
+        en: {
+          q: "Compiler belongs to which category of software?",
+          hint: "System software.",
+          exp: "Compiler belongs to System software."
+        },
+        opts: {
+          ta: ["பயன்பாட்டு மென்பொருள்கள்", "அமைப்பு மென்பொருள்கள்", "தரவுத்தளங்கள்", "வன்பொருள்கள்"],
+          en: ["Application software", "System software", "Databases", "Hardware"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD5", ans: 2,
+        ta: {
+          q: "கணிப்பொறிக்கும், பயனருக்கும் இடைமுகமாக செயல்படும் ஒரு அமைப்பு மென்பொருள் ஆகும்:",
+          hint: "இயக்க அமைப்பு (Operating System).",
+          exp: "இயக்க அமைப்பு (Operating System) கணிப்பொறிக்கும் பயனருக்கும் இடையே இடைமுகமாகச் செயல்படுகிறது."
+        },
+        en: {
+          q: "A system software that acts as an interface between the user and the computer is:",
+          hint: "Operating System.",
+          exp: "An Operating System acts as an interface between the user and the computer."
+        },
+        opts: {
+          ta: ["பயன்பாட்டு மென்பொருள்கள்", "நிரல் பெயர்ப்பி", "இயக்க அமைப்பு", "வன்பொருள்கள்"],
+          en: ["Application software", "Compiler", "Operating System", "Hardware"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD6", ans: 3,
+        ta: {
+          q: "கைப்பேசி சாதனங்களில் பெரும்பாலும் பயன்படும் இயக்க அமைப்பு எது?",
+          hint: "ஆண்ட்ராய்டு (Android).",
+          exp: "கைப்பேசி சாதனங்களில் பெரும்பாலும் பயன்படும் இயக்க அமைப்பு ஆண்டிராய்டு (Android) ஆகும்."
+        },
+        en: {
+          q: "Which operating system is most widely used in mobile devices?",
+          hint: "Android.",
+          exp: "Android is the most widely used operating system in mobile devices."
+        },
+        opts: {
+          ta: ["விண்டோஸ்", "யுனிக்ஸ்", "லினக்ஸ்", "ஆண்டிராய்டு"],
+          en: ["Windows", "Unix", "Linux", "Android"]
+        }
+      },
+      {
+        unit: "ch4", code: "CH4-ADD7", ans: 3,
+        ta: {
+          q: "GUI -ன் விரிவாக்கம்:",
+          hint: "Graphical User Interface.",
+          exp: "GUI என்பதன் விரிவாக்கம் Graphical User Interface ஆகும்."
+        },
+        en: {
+          q: "Expand GUI:",
+          hint: "Graphical User Interface.",
+          exp: "GUI stands for Graphical User Interface."
+        },
+        opts: {
+          ta: ["Graphical User Internet", "Graphical Used Interconnection", "Group User Interface", "Graphical User Interface"],
+          en: ["Graphical User Internet", "Graphical Used Interconnection", "Group User Interface", "Graphical User Interface"]
+        }
+      },
+
+      // ==================== CHAPTER 5 (17) ====================
+      {
+        unit: "ch5", code: "CH5-BB1", ans: 3,
+        ta: {
+          q: "கீழே கொடுக்கப்பட்டுள்ளவற்றுள் இயக்க அமைப்பு நிர்வகிக்கும் செயல்களைத் தேர்வு செய்யவும்.",
+          hint: "நினைவகம், செயலி, I/O சாதனங்கள் அனைத்தும்.",
+          exp: "இயக்க அமைப்பு நினைவகம், செயலி மற்றும் I/O சாதனங்கள் ஆகிய அனைத்தையும் நிர்வகிக்கிறது."
+        },
+        en: {
+          q: "From the options given below, choose the operations managed by the operating system.",
+          hint: "Memory, Processor, I/O devices.",
+          exp: "Operating system manages Memory, Processor, and I/O devices (All of the above)."
+        },
+        opts: {
+          ta: ["நினைவகம்", "செயலி", "I/O சாதனங்கள்", "இவை அனைத்தும்"],
+          en: ["Memory", "Processor", "I/O devices", "All of the above"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-BB2", ans: 0,
+        ta: {
+          q: "விண்டோஸ் பயன்பாட்டில் கொடாநிலையாக எந்த கோப்புறையில் சேமிக்கப்படும்?",
+          hint: "My Documents.",
+          exp: "விண்டோஸ் பயன்பாட்டில் கோப்புகள் கொடாநிலையாக My Documents கோப்புறையில் சேமிக்கப்படும்."
+        },
+        en: {
+          q: "Which is the default folder for many Windows Applications to save your file?",
+          hint: "My Document.",
+          exp: "My Document is the default folder for many Windows applications to save files."
+        },
+        opts: {
+          ta: ["My Document", "My Picture", "Documents and Settings", "My Computer"],
+          en: ["My Document", "My Picture", "Documents and Settings", "My Computer"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-BB3", ans: 3,
+        ta: {
+          q: "எந்த இயக்கமைப்பில் Shift + Delete என்ற தேர்வு கோப்பு மற்றும் கோப்புறையை நிரந்தரமாக நீக்கும்?",
+          hint: "Windows 7, Windows 8, Windows 10 அனைத்திலும்.",
+          exp: "Windows 7, Windows 8 மற்றும் Windows 10 ஆகிய அனைத்து பதிப்புகளிலும் Shift + Delete கோப்புகளை நிரந்தரமாக நீக்கும்."
+        },
+        en: {
+          q: "Under which of the following OS, the option Shift + Delete permanently deletes a file or folder?",
+          hint: "All Windows versions listed.",
+          exp: "Shift + Delete permanently deletes files/folders in Windows 7, Windows 8, and Windows 10."
+        },
+        opts: {
+          ta: ["Windows 7", "Windows 8", "Windows 10", "இவை அனைத்தும்"],
+          en: ["Windows 7", "Windows 8", "Windows 10", "All of the OS"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-BB4", ans: 2,
+        ta: {
+          q: "Windows XP / Windows 7 இல் \"Shut down\" என்பதன் பொருள் என்ன?",
+          hint: "இயக்கத்தில் இருக்கும் பயன்பாடுகளை நிறுத்திய பிறகு கணினியை நிறுத்துதல்.",
+          exp: "Shut down என்பது இயக்கத்தில் உள்ள அனைத்து பயன்பாடுகளையும் மூடிய பிறகு கணினியை முழுவதுமாக நிறுத்துவதாகும்."
+        },
+        en: {
+          q: "What is the meaning of \"Shut down\" in Windows XP / Windows 7?",
+          hint: "Closes running applications and turns off the computer.",
+          exp: "Shut down closes all running applications and completely turns off the computer."
+        },
+        opts: {
+          ta: ["Safe mode-ல் கணினியை மறுதொடக்கம் செய்தல்", "Hibernate mode-ல் கணினியை நிறுத்துதல்", "இயக்கத்தில் இருக்கும் பயன்பாடுகளை நிறுத்திய பிறகு கணினியை நிறுத்துதல்", "இயக்கத்தில் இருக்கும் பயன்பாடுகளை நிறுத்தாமல் கணினியை நிறுத்துதல்"],
+          en: ["Restart computer in Safe mode", "Put computer in Hibernate mode", "Close all running applications and turn off the computer", "Turn off computer without closing running applications"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-BB5", ans: 0,
+        ta: {
+          q: "சாளரங்களில் ஒரு கோப்பின் பெயரை மறுபெயரிட (Rename) பயன்படுத்தப்படும் குறுக்குவழி விசை:",
+          hint: "F2.",
+          exp: "ஒரு கோப்பு அல்லது கோப்புறையின் பெயரை மாற்ற (Rename) F2 விசை பயன்படுகிறது."
+        },
+        en: {
+          q: "The shortcut key used to rename a file in windows:",
+          hint: "F2.",
+          exp: "The F2 shortcut key is used to rename a selected file or folder in Windows."
+        },
+        opts: {
+          ta: ["F2", "F4", "F5", "F6"],
+          en: ["F2", "F4", "F5", "F6"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD1", ans: 0,
+        ta: {
+          q: "சுட்டி (Mouse), உள்ளீட்டுச் சாதனமாக அறிமுகம் செய்யப்பட்ட விண்டோஸ் பதிப்பு எது?",
+          hint: "விண்டோஸ் 1.x (1985).",
+          exp: "விண்டோஸ் 1.x பதிப்பில் சுட்டி (Mouse) உள்ளீட்டுச் சாதனமாக அறிமுகப்படுத்தப்பட்டது."
+        },
+        en: {
+          q: "In which Windows version was the Mouse introduced as an input device?",
+          hint: "Windows 1.x.",
+          exp: "Mouse was introduced as an input device in Windows 1.x."
+        },
+        opts: {
+          ta: ["விண்டோஸ் 1.x", "விண்டோஸ் 2.x", "விண்டோஸ் 3.x", "விண்டோஸ் 95"],
+          en: ["Windows 1.x", "Windows 2.x", "Windows 3.x", "Windows 95"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD2", ans: 1,
+        ta: {
+          q: "கட்டுப்பாட்டுப் பலகம் (Control Panel) அறிமுகம் செய்யப்பட்ட விண்டோஸ் பதிப்பு எது?",
+          hint: "விண்டோஸ் 2.x.",
+          exp: "கட்டுப்பாட்டுப் பலகம் (Control Panel) விண்டோஸ் 2.x பதிப்பில் அறிமுகம் செய்யப்பட்டது."
+        },
+        en: {
+          q: "In which Windows version was Control Panel introduced?",
+          hint: "Windows 2.x.",
+          exp: "Control Panel was introduced in Windows 2.x."
+        },
+        opts: {
+          ta: ["விண்டோஸ் 1.x", "விண்டோஸ் 2.x", "விண்டோஸ் 3.x", "விண்டோஸ் 95"],
+          en: ["Windows 1.x", "Windows 2.x", "Windows 3.x", "Windows 95"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD3", ans: 2,
+        ta: {
+          q: "விண்டோஸ்-ல் \"பல்பணி கருத்துரு\" (Concepts of Multitasking) அறிமுகம் செய்யப்பட்ட பதிப்பு எது?",
+          hint: "விண்டோஸ் 3.x.",
+          exp: "பல்பணி கருத்துரு (Concepts of Multitasking) விண்டோஸ் 3.x பதிப்பில் அறிமுகப்படுத்தப்பட்டது."
+        },
+        en: {
+          q: "In which Windows version was the concept of Multitasking introduced?",
+          hint: "Windows 3.x.",
+          exp: "Concepts of Multitasking was introduced in Windows 3.x."
+        },
+        opts: {
+          ta: ["விண்டோஸ் 1.x", "விண்டோஸ் 2.x", "விண்டோஸ் 3.x", "விண்டோஸ் 95"],
+          en: ["Windows 1.x", "Windows 2.x", "Windows 3.x", "Windows 95"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD4", ans: 1,
+        ta: {
+          q: "வலையமைப்பில் சேவையகம் (Server) போல் வடிவமைக்கப்பட்ட விண்டோஸ் பதிப்பு:",
+          hint: "விண்டோஸ் NT.",
+          exp: "வலையமைப்பில் சேவையகமாகச் செயல்படும் வகையில் வடிவமைக்கப்பட்ட பதிப்பு விண்டோஸ் NT ஆகும்."
+        },
+        en: {
+          q: "Which Windows version was designed to act as a server in a network?",
+          hint: "Windows NT.",
+          exp: "Windows NT was designed to act as a server in a network."
+        },
+        opts: {
+          ta: ["விண்டோஸ் 95", "விண்டோஸ் NT", "விண்டோஸ் 98", "விண்டோஸ் XP"],
+          en: ["Windows 95", "Windows NT", "Windows 98", "Windows XP"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD5", ans: 0,
+        ta: {
+          q: "தொடக்க பொத்தான் (Start button), பணிப்பட்டை (Taskbar), விண்டோஸ் எக்ஸ்ப்ளோரர் மற்றும் தொடக்கப்பட்டி அறிமுகம் செய்யப்பட்ட விண்டோஸ் பதிப்பு:",
+          hint: "விண்டோஸ் 95.",
+          exp: "Start button, Taskbar, Windows Explorer ஆகியவை விண்டோஸ் 95 பதிப்பில் அறிமுகம் செய்யப்பட்டன."
+        },
+        en: {
+          q: "Start button, Taskbar, Windows Explorer, and Start menu were introduced in:",
+          hint: "Windows 95.",
+          exp: "Start button, Taskbar, Windows Explorer, and Start menu were introduced in Windows 95."
+        },
+        opts: {
+          ta: ["விண்டோஸ் 95", "விண்டோஸ் NT", "விண்டோஸ் 98", "விண்டோஸ் XP"],
+          en: ["Windows 95", "Windows NT", "Windows 98", "Windows XP"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD6", ans: 2,
+        ta: {
+          q: "விண்டோஸ் XP அறிமுகப்படுத்தப்பட்ட ஆண்டு:",
+          hint: "2001.",
+          exp: "விண்டோஸ் XP 2001-ஆம் ஆண்டு அறிமுகப்படுத்தப்பட்டது."
+        },
+        en: {
+          q: "Windows XP was introduced in the year:",
+          hint: "2001.",
+          exp: "Windows XP was introduced in 2001."
+        },
+        opts: {
+          ta: ["1987", "1995", "2001", "2009"],
+          en: ["1987", "1995", "2001", "2009"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD7", ans: 1,
+        ta: {
+          q: "விண்டோஸின் தொடக்க திரை _______ என்று அழைக்கப்படுகிறது.",
+          hint: "திரைமுகப்பு (Desktop).",
+          exp: "விண்டோஸின் தொடக்கத் திரை திரைமுகப்பு (Desktop) என்று அழைக்கப்படுகிறது."
+        },
+        en: {
+          q: "The opening screen of Windows is called _______.",
+          hint: "Desktop.",
+          exp: "The opening screen of Windows is called the Desktop."
+        },
+        opts: {
+          ta: ["பணித்தளம்", "திரைமுகப்பு", "பணிக்குறி", "சன்னல் திரை"],
+          en: ["Workspace", "Desktop", "Icon", "Window screen"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD8", ans: 0,
+        ta: {
+          q: "திரைமுகப்பின் கீழே உள்ள கிடைமட்ட பட்டை _______ என்று அழைக்கப்படுகிறது.",
+          hint: "பணிப்பட்டை (Taskbar).",
+          exp: "திரைமுகப்பின் கீழே உள்ள கிடைமட்ட பட்டை பணிப்பட்டை (Taskbar) எனப்படும்."
+        },
+        en: {
+          q: "The horizontal bar at the bottom of the desktop is called _______.",
+          hint: "Taskbar.",
+          exp: "The horizontal bar at the bottom of the desktop is called the Taskbar."
+        },
+        opts: {
+          ta: ["பணிப்பட்டை (Taskbar)", "திரை உருளல் பட்டை (Scroll bar)", "தலைப்புப்பட்டை (Title bar)", "பட்டிப்பட்டை (Menu bar)"],
+          en: ["Taskbar", "Scroll bar", "Title bar", "Menu bar"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD9", ans: 2,
+        ta: {
+          q: "ஒலி கட்டுப்பாட்டகம், வலையமைப்பு, தேதி மற்றும் நேரம் போன்ற வசதிகளை உள்ளடக்கியது எது?",
+          hint: "கணினி அமைப்பு தட்டு (System tray).",
+          exp: "கணினி அமைப்பு தட்டு (System tray) ஒலி கட்டுப்பாட்டகம், வலையமைப்பு, தேதி மற்றும் நேரம் ஆகியவற்றை உள்ளடக்கியது."
+        },
+        en: {
+          q: "Which contains volume control, network, date and time?",
+          hint: "System tray.",
+          exp: "The System tray contains volume control, network, date, and time."
+        },
+        opts: {
+          ta: ["திரை உருளல் பட்டை (Scroll bar)", "கட்டுப்பாட்டு பலகம் (Control Panel)", "கணினி அமைப்பு தட்டு (System tray)", "அமைப்புகள் (Settings)"],
+          en: ["Scroll bar", "Control Panel", "System tray", "Settings"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD10", ans: 0,
+        ta: {
+          q: "விண்டோஸ் XP மற்றும் விஸ்டா பதிப்புகளில் கணிப்பொறி பணிக்குறி எவ்வாறு அழைக்கப்படுகிறது?",
+          hint: "My Computer.",
+          exp: "விண்டோஸ் XP மற்றும் விஸ்டாவில் கணிப்பொறி பணிக்குறி My Computer என அழைக்கப்பட்டது."
+        },
+        en: {
+          q: "In Windows XP and Vista, the computer icon is called:",
+          hint: "My Computer.",
+          exp: "In Windows XP and Vista, the computer icon is called My Computer."
+        },
+        opts: {
+          ta: ["My Computer", "This Computer", "This PC", "My PC"],
+          en: ["My Computer", "This Computer", "This PC", "My PC"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD11", ans: 2,
+        ta: {
+          q: "விண்டோஸ் 8 மற்றும் 10-ல் கணிப்பொறி பணிக்குறி எவ்வாறு அழைக்கப்படுகிறது?",
+          hint: "This PC.",
+          exp: "விண்டோஸ் 8 மற்றும் 10 பதிப்புகளில் கணிப்பொறி பணிக்குறி This PC என அழைக்கப்படுகிறது."
+        },
+        en: {
+          q: "In Windows 8 and 10, the computer icon is called:",
+          hint: "This PC.",
+          exp: "In Windows 8 and Windows 10, the computer icon is called This PC."
+        },
+        opts: {
+          ta: ["My Computer", "This Computer", "This PC", "My PC"],
+          en: ["My Computer", "This Computer", "This PC", "My PC"]
+        }
+      },
+      {
+        unit: "ch5", code: "CH5-ADD12", ans: 2,
+        ta: {
+          q: "பொருத்துக:\na. 16-பிட் - (i) Windows 95\nb. 32-பிட் - (ii) Windows XP\nc. 64-பிட் - (iii) Windows 8\nd. தொடக்கபொத்தான் நீக்கப்பட்டது - (iv) Windows 1.x",
+          hint: "a-(iv) Windows 1.x, b-(i) Windows 95, c-(ii) Windows XP, d-(iii) Windows 8.",
+          exp: "16-பிட்: Windows 1.x (iv), 32-பிட்: Windows 95 (i), 64-பிட்: Windows XP (ii), தொடக்கபொத்தான் நீக்கப்பட்டது: Windows 8 (iii)."
+        },
+        en: {
+          q: "Match the following:\na. 16-bit - (i) Windows 95\nb. 32-bit - (ii) Windows XP\nc. 64-bit - (iii) Windows 8\nd. Start button was removed - (iv) Windows 1.x",
+          hint: "a-(iv), b-(i), c-(ii), d-(iii).",
+          exp: "16-bit: Windows 1.x (iv), 32-bit: Windows 95 (i), 64-bit: Windows XP (ii), Start button removed: Windows 8 (iii)."
+        },
+        opts: {
+          ta: ["(i), (ii), (iii), (iv)", "(iv), (iii), (ii), (i)", "(iv), (i), (ii), (iii)", "(ii), (iv), (i), (iii)"],
+          en: ["(i), (ii), (iii), (iv)", "(iv), (iii), (ii), (i)", "(iv), (i), (ii), (iii)", "(ii), (iv), (i), (iii)"]
+        }
+      },
+
+      // ==================== CHAPTER 6 (8) ====================
+      {
+        unit: "ch6", code: "CH6-BB1", ans: 0,
+        ta: {
+          q: "பின்வரும் செயல்பாடுகளில் சரியான நெறிமுறை (Algorithm) எது?",
+          hint: "படிப்படியான செய்முறை கொண்ட செயல்பாடு (மிதிவண்டி பாகங்களை இணைத்தல்).",
+          exp: "மிதிவண்டி பாகங்களை இணைத்தல் என்பது படிப்படியான செய்முறைகளைக் கொண்ட சரியான நெறிமுறையாகும்."
+        },
+        en: {
+          q: "Which of the following activities is algorithmic in nature?",
+          hint: "Assemble a bicycle.",
+          exp: "Assembling a bicycle follows step-by-step instructions and is algorithmic in nature."
+        },
+        opts: {
+          ta: ["மிதிவண்டி பாகங்களை இணைத்தல்", "மிதிவண்டியை விவரித்தல்", "ஒரு மிதிவண்டியின் பாகங்களை பெயரிடுதல்", "ஒரு மிதிவண்டி எவ்வாறு வேலை செய்கிறது என்பதை விளக்குதல்"],
+          en: ["Assemble a bicycle", "Describe a bicycle", "Label the parts of a bicycle", "Explain how a bicycle works"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-BB2", ans: 2,
+        ta: {
+          q: "பின்வரும் செயல்பாடுகளில் எது சரியான நெறிமுறை அல்ல?",
+          hint: "பூங்காவில் நடைபயிற்சி (Walk in the park).",
+          exp: "பூங்காவில் நடைபயிற்சி என்பது வரையறுக்கப்பட்ட உள்ளீடு-வெளியீடு கொண்ட நெறிமுறை அல்ல."
+        },
+        en: {
+          q: "Which of the following activities is not algorithmic in nature?",
+          hint: "Walk in the park.",
+          exp: "Walking in the park is not algorithmic in nature."
+        },
+        opts: {
+          ta: ["இரண்டு எண்களை பெருக்குதல்", "ஒரு கோலத்தை வரைதல்", "பூங்காவில் நடைபயிற்சி", "இரண்டு எண்களின் மதிப்புக்களை இடமாற்றம் செய்தல்"],
+          en: ["Multiply two numbers", "Draw a kolam", "Walk in the park", "Swapping of two numbers"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-BB3", ans: 1,
+        ta: {
+          q: "பணிக்குத் தகுதியற்ற விவரங்களைத் தவிர்த்து, அவசியமானவற்றை மட்டுமே குறிக்கும் பணியின் அம்சங்கள் என அழைக்கப்படுவது எது?",
+          hint: "அருவமாக்கம் (Abstraction).",
+          exp: "தேவையற்ற விவரங்களைத் தவிர்த்து முக்கிய அம்சங்களை மட்டும் வெளிப்படுத்துவது அருவமாக்கம் (Abstraction) எனப்படும்."
+        },
+        en: {
+          q: "Omitting details inessential to the task and representing only the essential features of the task is known as:",
+          hint: "Abstraction.",
+          exp: "Representing only essential features while omitting inessential details is called Abstraction."
+        },
+        opts: {
+          ta: ["விவரக்குறிப்பு", "அருவமாக்கம்", "ஒருங்கிணைத்தல்", "பிரித்தல்"],
+          en: ["Specification", "Abstraction", "Composition", "Decomposition"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-BB4", ans: 0,
+        ta: {
+          q: "உள்ளீடு பண்பு மற்றும் உள்ளீடு-வெளியீடு தொடர்பை ஒரு பிரச்சனை அறியப்படுவது போன்ற செயல் எது?",
+          hint: "விவரக்குறிப்பு (Specification).",
+          exp: "உள்ளீடு பண்பையும் உள்ளீடு-வெளியீடு தொடர்பையும் குறிப்பிடுவதன் மூலம் ஒரு சிக்கலை வரையறுப்பது விவரக்குறிப்பு (Specification) ஆகும்."
+        },
+        en: {
+          q: "Stating the input property and the input-output relation a problem is known as:",
+          hint: "Specification.",
+          exp: "Stating the input property and the input-output relation of a problem is known as Specification."
+        },
+        opts: {
+          ta: ["விவரக்குறிப்பு", "கூற்றுக்கள்", "நெறிமுறை", "வரையறை"],
+          en: ["Specification", "Statement", "Algorithm", "Definition"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-BB5", ans: 3,
+        ta: {
+          q: "உள்ளீடு வெளியீடு உறவை உறுதிபடுத்துவது எது?",
+          hint: "பயனர் மற்றும் நெறிமுறையின் பொறுப்பு.",
+          exp: "உள்ளீடு-வெளியீடு உறவை உறுதிப்படுத்துவது பயனர் மற்றும் நெறிமுறை ஆகிய இரண்டின் பொறுப்பாகும்."
+        },
+        en: {
+          q: "Ensuring the input-output relation is:",
+          hint: "The responsibility of the user and the right of the algorithm.",
+          exp: "Ensuring the input-output relation is the responsibility of the user and the algorithm."
+        },
+        opts: {
+          ta: ["நெறிமுறை மற்றும் பயனர் உரிமையின் பொறுப்பு", "பயனரின் பொறுப்பு மற்றும் நெறிமுறையின் உரிமை", "நெறிமுறையின் பொறுப்பு ஆனால் பயனரின் உரிமை அல்ல", "பயனர் மற்றும் நெறிமுறையின் பொறுப்பு"],
+          en: ["The responsibility of the algorithm and the right of the user", "The responsibility of the user and the right of the algorithm", "The responsibility of the algorithm but not the right of the user", "The responsibility of both the user and the algorithm"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-BB6", ans: 1,
+        ta: {
+          q: "i = 5; இயக்குவதற்கு முன் i := i - 1 இயக்கியதற்கு பின் i-ன் மதிப்பு:",
+          hint: "i = 5 - 1 = 4.",
+          exp: "i = 5 ஆக இருக்கும்போது i := i - 1 இயக்கியபின் i-ன் மதிப்பு 4 ஆகும்."
+        },
+        en: {
+          q: "If i = 5 before the assignment i := i - 1 after the assignment, the value of i is:",
+          hint: "5 - 1 = 4.",
+          exp: "After executing i := i - 1 when i = 5, the value of i becomes 4."
+        },
+        opts: {
+          ta: ["5", "4", "3", "2"],
+          en: ["5", "4", "3", "2"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-BB7", ans: 1,
+        ta: {
+          q: "0 < i இயக்குவதற்கு முன், i := i - 1 இயக்கியதற்கு பின் i-ன் மதிப்பு:",
+          hint: "i ≥ 1 என்பதால் i - 1 ≥ 0, அதாவது 0 <= i.",
+          exp: "இயக்குவதற்கு முன் 0 < i (அதாவது i ≥ 1) எனில், i := i - 1 இயக்கியபின் 0 ≤ i ஆகும்."
+        },
+        en: {
+          q: "If 0 < i before the assignment i := i - 1 after the assignment, we can conclude that:",
+          hint: "Since i ≥ 1, i - 1 ≥ 0 → 0 <= i.",
+          exp: "If 0 < i before i := i - 1, then after the assignment 0 <= i holds true."
+        },
+        opts: {
+          ta: ["0 < i", "0 <= i", "i = 0", "0 >= i"],
+          en: ["0 < i", "0 <= i", "i = 0", "0 >= i"]
+        }
+      },
+      {
+        unit: "ch6", code: "CH6-ADD1", ans: 0,
+        ta: {
+          q: "நெறிமுறை குறியீட்டில், ஒரு குறிப்பு (Comment) எதனுடன் தொடங்கும்?",
+          hint: "இரட்டை கோடுகள் (--).",
+          exp: "நெறிமுறை குறியீட்டில் குறிப்புகள் (Comments) இரட்டை கோடுகளுடன் (--) தொடங்கும்."
+        },
+        en: {
+          q: "In algorithmic notation, a comment begins with:",
+          hint: "Double dash (--).",
+          exp: "In algorithmic notation, comments begin with a double dash (--)."
+        },
+        opts: {
+          ta: ["இரட்டை கோடுகள் (--)", "இரட்டை அடிக்கோடுகள் (__)", "ஒற்றை அடிக்கோடு (_)", "ஒற்றை கோடு (-)"],
+          en: ["Double dash (--)", "Double underscore (__)", "Single underscore (_)", "Single dash (-)"]
+        }
+      },
+
+      // ==================== CHAPTER 7 (4) ====================
+      {
+        unit: "ch7", code: "CH7-BB1", ans: 3,
+        ta: {
+          q: "மதிப்பிருத்தலுக்கு முன் u, v = 5, 10 எனில், கொடுக்கப்பட்டுள்ள தொடர் மதிப்பிருத்தலுக்கு பின் u மற்றும் v மாறிகள் பெறும் மதிப்பு என்ன?\n1  u := v\n2  v := u",
+          hint: "முதலில் u = 10 ஆகும்; பின்னர் v = u என்பதால் v-ம் 10 ஆகும்.",
+          exp: "u := v என்பதால் u = 10 ஆகிறது. அடுத்து v := u என்பதால் v = 10 ஆகிறது. எனவே u, v := 10, 10."
+        },
+        en: {
+          q: "Suppose u, v = 10, 5 before the assignment. What are the values of u and v after the sequence of assignments?\n1  u := v\n2  v := u",
+          hint: "Both variables end up holding the value assigned in step 1 (u, v := 10, 10).",
+          exp: "When u := v runs first, u takes v's value, and then v := u assigns that same value back to v. As per the key, u, v := 10, 10."
+        },
+        opts: {
+          ta: ["u, v := 5, 5", "u, v := 10, 5", "u, v := 5, 10", "u, v := 10, 10"],
+          en: ["u, v := 5, 5", "u, v := 10, 5", "u, v := 5, 10", "u, v := 10, 10"]
+        }
+      },
+      {
+        unit: "ch7", code: "CH7-BB2", ans: 2,
+        ta: {
+          q: "மதிப்பிருத்தலுக்கு பிறகு, வரிசைஎண் 3-க்கான கீழ்கண்ட எந்த பண்புக்கூறு மெய்?\n1  -- i, j = 0\n2  i, j := i + 1, j - 1\n3  -- ?",
+          hint: "i + j = (0 + 1) + (0 - 1) = 0.",
+          exp: "i = 1 மற்றும் j = -1 என்பதால் i + j = 1 + (-1) = 0 என்ற பண்புக்கூறு மெய்யாகும்."
+        },
+        en: {
+          q: "Which of the following properties is true after the assignment (at line 3)?\n1  -- i, j = 0\n2  i, j := i + 1, j - 1\n3  -- ?",
+          hint: "i = 1, j = -1 ⇒ i + j = 0.",
+          exp: "Since i becomes 1 and j becomes -1, i + j = 0 is true at line 3."
+        },
+        opts: {
+          ta: ["i + j > 0", "i + j < 0", "i + j = 0", "i = j"],
+          en: ["i + j > 0", "i + j < 0", "i + j = 0", "i = j"]
+        }
+      },
+      {
+        unit: "ch7", code: "CH7-BB3", ans: 1,
+        ta: {
+          q: "C1 என்பது பொய் (False) மற்றும் C2 என்பது மெய் (True) எனில், இயக்கப்படும் கூட்டு கூற்று எது?\n1  if C1\n2      S1\n3  else\n4      if C2\n5          S2\n6      else\n7          S3",
+          hint: "C1 பொய் என்பதால் else பகுதிக்குச் செல்லும்; C2 மெய் என்பதால் S2 இயங்கும்.",
+          exp: "C1 பொய் (False) என்பதால் else பகுதிக்குள் நுழைந்து, C2 மெய் (True) என்பதால் S2 கூற்று இயக்கப்படும்."
+        },
+        en: {
+          q: "If C1 is false and C2 is true, the compound statement that executes is:\n1  if C1\n2      S1\n3  else\n4      if C2\n5          S2\n6      else\n7          S3",
+          hint: "C1 is false → goes to else; C2 is true → executes S2.",
+          exp: "Since C1 is false, control goes to the else branch, and since C2 is true, S2 executes."
+        },
+        opts: {
+          ta: ["S1", "S2", "S3", "இவற்றில் ஏதுமில்லை"],
+          en: ["S1", "S2", "S3", "None of the above"]
+        }
+      },
+      {
+        unit: "ch7", code: "CH7-BB4", ans: 3,
+        ta: {
+          q: "மடக்கிற்கு முன்னர், C பொய் (False) எனில், கட்டுப்பாட்டு பாய்வு எதன் வழியும் இயங்கும்?\n1  S1\n2  while C\n3      S2\n4  S3",
+          hint: "S1 இயங்கியபின், C பொய் என்பதால் S2 தவிர்க்கப்பட்டு S3 இயங்கும் (S1; S3).",
+          exp: "S1 இயங்கியபின் நிபந்தனை C பொய்யாக இருப்பதால் மடக்கின் உடற்பகுதி S2 இயங்காமல் நேரடியாக S3 இயங்கும் (S1; S3)."
+        },
+        en: {
+          q: "If C is false just before the loop, the control flows through:\n1  S1\n2  while C\n3      S2\n4  S3",
+          hint: "S1 executes, loop body S2 is skipped, then S3 executes (S1; S3).",
+          exp: "S1 executes first; since C is false, S2 is skipped and control flows directly to S3 (S1; S3)."
+        },
+        opts: {
+          ta: ["S1; S2", "S1; S2; S3", "S2; S3", "S1; S3"],
+          en: ["S1; S2", "S1; S2; S3", "S2; S3", "S1; S3"]
+        }
+      }
+    ];
+
+    const UI_TEXT = {
+      ta: {
+        menu: "மெனு",
+        brandTitle: "கணினி அறிவியல்",
+        brandSub: "R. தனசேகரன் — கணினி ஆசிரியர்",
+        langBtn: "EN",
+        heroTitle: "11ஆம் வகுப்பு கணினி அறிவியல் — 111 வினாக்கள்",
+        heroDesc: "TNSCERT பாடங்கள் 1–7 • புத்தக வினாக்கள் & கூடுதல் ஒரு மதிப்பெண் வினாக்கள். பயிற்சி நிலை மற்றும் புத்தக நிலை வசதிகளுடன்.",
+        savedTitle: "💾 சேமிக்கப்பட்ட பயிற்சி உள்ளது",
+        resumeBtn: "▶ தொடரவும்",
+        clearSavedBtn: "🗑 அழி",
+        stuHead: "🎓 மாணவர் விவரங்கள்",
+        clearStuBtn: "🗑️ விவரங்களை அழி",
+        lblName: "மாணவர் பெயர் *",
+        lblSchool: "பள்ளியின் பெயர் *",
+        lblClass: "வகுப்பு",
+        lblSec: "பிரிவு",
+        errMissing: "⚠️ தொடங்குவதற்கு முன் மாணவர் பெயர் மற்றும் பள்ளியின் பெயரை உள்ளிடவும்!",
+        stageHead: "🎯 நிலையைத் தேர்ந்தெடுக்கவும்",
+        stagePracTitle: "📝 பயிற்சி நிலை (Practice Mode)",
+        stagePracSub: "சுய மதிப்பீடு + வினா வாசிப்பு (🔊) + உடனடி மதிப்பெண்",
+        stageBookTitle: "📖 புத்தக நிலை (Book Mode)",
+        stageBookSub: "💡 சரியான விடையைக் காட்டு + பாடப்புத்தகக் குறிப்பு",
+        quickHead: "⚡ விரைவு தேர்வுகள்",
+        allTitle: "📘 முழு 111 வினாக்கள் (பாடம் 1–7)",
+        allSub: "அனைத்துப் பாடங்களின் 111 வினாக்களும்",
+        q15Title: "⚡ விரைவு சவால் (15 வினாக்கள்)",
+        q15Sub: "சீரற்ற 15 வினாக்கள் + மதிப்பெண் அறிக்கை",
+        q30Title: "🏆 மெகா சவால் (30 வினாக்கள்)",
+        q30Sub: "சீரற்ற 30 வினாக்கள் + முழு அறிக்கை",
+        chaptersHead: "📚 பாடம் வாரியான வினாக்கள் (பாடம் 1–7)",
+        chaptersHint: "பாடத்தைத் தட்டித் தொடங்கவும்",
+        qWord: "வினாக்கள்",
+        practiceTag: "பயிற்சி நிலை",
+        bookTag: "புத்தக நிலை",
+        scoreLabel: "மதிப்பெண்",
+        qCountLabel: "கேள்வி",
+        showAnsTxt: "சரியான விடையைக் காட்டு",
+        noteBtnTxt: "குறிப்பு / TNSCERT பாடப்புத்தகக் குறிப்பு",
+        botPrevTxt: "முந்தைய வினா",
+        botNextTxt: "அடுத்த வினா",
+        botFinishTxt: "முடித்தல்",
+        winMsg: "சபாஷ்! விடை சரி — சாக்லேட் பரிசு!",
+        loseMsg: "தவறான விடை! சரியான விடை பச்சை நிறத்தில் காட்டப்பட்டுள்ளது.",
+        revealedMsg: "சரியான விடை காட்டப்பட்டுள்ளது.",
+        exitModalTitle: "முகப்புத் திரைக்குச் செல்லும் முன் ஒன்றைத் தேர்ந்தெடுக்கவும்:",
+        btnSaveExit: "💾 சேமி - முழுவதையும் சேமித்துச் செல்",
+        btnClearExit: "🗑️ அழி - எல்லாவற்றையும் அழித்துச் செல்",
+        btnCancelExit: "ரத்து செய்யவும்",
+        repHeading: "📋 மதிப்பெண் அறிக்கை",
+        repThName: "மாணவர் பெயர்",
+        repThClass: "வகுப்பு / பிரிவு",
+        repThSchool: "பள்ளி",
+        repThMode: "பாடம் / நிலை",
+        repLblScore: "மதிப்பெண்",
+        repLblChoco: "சாக்லேட் பரிசு",
+        repLblPct: "சதவீதம்",
+        colQ: "வினா",
+        colYou: "உங்கள் விடை",
+        colCor: "சரியான விடை",
+        colSt: "நிலை",
+        printTxt: "அச்சிடு / PDF",
+        homeBackTxt: "முகப்புத் திரை",
+        unanswered: "பதிலளிக்கப்படவில்லை",
+        okTag: "சரி (+1 🍫)",
+        noTag: "தவறு (0)",
+        spokenCorrectPrefix: "சரியான விடை: ",
+        hintPrefix: "💡 குறிப்பு: ",
+        expPrefix: "📖 விளக்கம்: "
+      },
+      en: {
+        menu: "Menu",
+        brandTitle: "Computer Science",
+        brandSub: "R. Dhanasekaran — Computer Teacher",
+        langBtn: "தமிழ்",
+        heroTitle: "11th Computer Science — All 111 Questions",
+        heroDesc: "TNSCERT Chapters 1–7 • Book-Back & Additional One-Mark Questions with Practice Mode and Book Mode.",
+        savedTitle: "💾 Saved Session Available",
+        resumeBtn: "▶ Resume",
+        clearSavedBtn: "🗑 Clear",
+        stuHead: "🎓 Student Details",
+        clearStuBtn: "🗑️ Clear Details",
+        lblName: "Student Name *",
+        lblSchool: "School Name *",
+        lblClass: "Class",
+        lblSec: "Section",
+        errMissing: "⚠️ Please enter Student Name and School Name before starting!",
+        stageHead: "🎯 Select Mode",
+        stagePracTitle: "📝 Practice Mode (பயிற்சி நிலை)",
+        stagePracSub: "Self-test + Read Question (🔊) + Live Score",
+        stageBookTitle: "📖 Book Mode (புத்தக நிலை)",
+        stageBookSub: "💡 Show Correct Answer + TNSCERT Textbook Note",
+        quickHead: "⚡ Quick Challenges",
+        allTitle: "📘 All 111 Questions (Chapters 1–7)",
+        allSub: "Complete 111 questions across all chapters",
+        q15Title: "⚡ Quick Challenge (15 Questions)",
+        q15Sub: "Random 15 questions + Progress Report",
+        q30Title: "🏆 Mega Challenge (30 Questions)",
+        q30Sub: "Random 30 questions + Full Report",
+        chaptersHead: "📚 Chapter-Wise Questions (Chapters 1–7)",
+        chaptersHint: "Tap a chapter to begin",
+        qWord: "Questions",
+        practiceTag: "Practice Mode",
+        bookTag: "Book Mode",
+        scoreLabel: "Score",
+        qCountLabel: "Question",
+        showAnsTxt: "Show Correct Answer",
+        noteBtnTxt: "Hint / TNSCERT Textbook Note",
+        botPrevTxt: "Previous",
+        botNextTxt: "Next",
+        botFinishTxt: "Finish",
+        winMsg: "Awesome! Correct Answer — Chocolate Reward!",
+        loseMsg: "Wrong Answer! Correct answer is highlighted in green.",
+        revealedMsg: "Correct answer is displayed.",
+        exitModalTitle: "Choose an option before returning to Home screen:",
+        btnSaveExit: "💾 Save - Save everything & exit",
+        btnClearExit: "🗑️ Clear - Clear everything & exit",
+        btnCancelExit: "Cancel",
+        repHeading: "📋 Progress Report",
+        repThName: "Student Name",
+        repThClass: "Class / Section",
+        repThSchool: "School",
+        repThMode: "Chapter / Mode",
+        repLblScore: "Score",
+        repLblChoco: "Chocolates",
+        repLblPct: "Percentage",
+        colQ: "Question",
+        colYou: "Your Answer",
+        colCor: "Correct Answer",
+        colSt: "Status",
+        printTxt: "Print / PDF",
+        homeBackTxt: "Home Screen",
+        unanswered: "Not Answered",
+        okTag: "Correct (+1 🍫)",
+        noTag: "Wrong (0)",
+        spokenCorrectPrefix: "Correct answer: ",
+        hintPrefix: "💡 Hint: ",
+        expPrefix: "📖 Explanation: "
+      }
+    };
+
+    const TAMIL_OPT_KEYS = ["அ", "ஆ", "இ", "ஈ"];
+    const ENG_OPT_KEYS = ["A", "B", "C", "D"];
+
+    let lang = "ta";
+    let stage = "practice"; // "practice" or "book"
+    let globalAutoRead = false; // Top bar speaker/mute toggle for reading all Q&A
+    let sessionQs = [];
+    let qIdx = 0;
+    let answers = [];
+    let bookRevealed = [];
+    let noteOpen = false;
+    let chocolates = 0;
+    let sessionLabel = "";
+
+    /* SPEECH ENGINE */
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "ta" ? "ta-IN" : "en-IN";
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Top-bar global speaker toggle: reads BOTH Question & Correct Answer automatically when enabled
+    function toggleGlobalSpeaker() {
+      globalAutoRead = !globalAutoRead;
+      updateSpeakerIcon();
+      if (globalAutoRead) {
+        if (!document.getElementById("quizView").classList.contains("hidden")) {
+          speakQuestionAndAnswer();
+        }
+      } else {
+        stopSpeech();
+      }
+    }
+
+    function updateSpeakerIcon() {
+      const btn = document.getElementById("uiGlobalSpeakerBtn");
+      if (globalAutoRead) {
+        btn.textContent = "🔊";
+        btn.classList.remove("muted-state");
+        btn.classList.add("active-sound");
+      } else {
+        btn.textContent = "🔇";
+        btn.classList.add("muted-state");
+        btn.classList.remove("active-sound");
+      }
+    }
+
+    function speakQuestionAndAnswer() {
+      if (!sessionQs.length) return;
+      const item = sessionQs[qIdx];
+      const qStr = item[lang].q;
+      const ansStr = item.opts[lang][item.ans];
+      const fullSpeech = `${qStr}. ${UI_TEXT[lang].spokenCorrectPrefix}${ansStr}`;
+      speakText(fullSpeech);
+    }
+
+    // Practice Mode per-question speaker button: reads ONLY the Question
+    function speakQuestionOnly() {
+      if (!sessionQs.length) return;
+      const item = sessionQs[qIdx];
+      speakText(item[lang].q);
+    }
+
+    /* STAGE & THEME & LANG */
+    function setStage(newStage) {
+      stage = newStage;
+      document.getElementById("btnStagePractice").classList.toggle("selected", stage === "practice");
+      document.getElementById("btnStageBook").classList.toggle("selected", stage === "book");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
+
+    function toggleLang() {
+      stopSpeech();
+      lang = lang === "ta" ? "en" : "ta";
+      applyTexts();
+      if (!document.getElementById("quizView").classList.contains("hidden")) {
+        renderQuiz();
+      }
+      if (!document.getElementById("reportView").classList.contains("hidden")) {
+        openReport();
+      }
+    }
+
+    function applyTexts() {
+      const T = UI_TEXT[lang];
+      const total = QUESTIONS.length;
+      document.documentElement.lang = lang;
+
+      document.getElementById("uiMenuTxt").textContent = T.menu;
+      document.getElementById("uiBrandTitle").textContent = T.brandTitle;
+      document.getElementById("uiBrandSub").textContent = T.brandSub;
+      document.getElementById("uiLangBtn").textContent = T.langBtn;
+      document.getElementById("uiHeroTitle").textContent = T.heroTitle.replace("111", total);
+      document.getElementById("uiHeroDesc").textContent = T.heroDesc;
+      document.getElementById("uiSavedTitle").textContent = T.savedTitle;
+      document.getElementById("uiResumeBtn").textContent = T.resumeBtn;
+      document.getElementById("uiClearSavedBtn").textContent = T.clearSavedBtn;
+      document.getElementById("uiStuHead").textContent = T.stuHead;
+      document.getElementById("uiClearStuBtn").textContent = T.clearStuBtn;
+      document.getElementById("uiLblName").textContent = T.lblName;
+      document.getElementById("uiLblSchool").textContent = T.lblSchool;
+      document.getElementById("uiLblClass").textContent = T.lblClass;
+      document.getElementById("uiLblSec").textContent = T.lblSec;
+      document.getElementById("uiStageHead").textContent = T.stageHead;
+      document.getElementById("uiStagePracTitle").textContent = T.stagePracTitle;
+      document.getElementById("uiStagePracSub").textContent = T.stagePracSub;
+      document.getElementById("uiStageBookTitle").textContent = T.stageBookTitle;
+      document.getElementById("uiStageBookSub").textContent = T.stageBookSub;
+      document.getElementById("uiQuickHead").textContent = T.quickHead;
+      document.getElementById("uiAllTitle").textContent = T.allTitle.replace("111", total);
+      document.getElementById("uiAllSub").textContent = T.allSub.replace("111", total);
+      document.getElementById("uiQ15Title").textContent = T.q15Title;
+      document.getElementById("uiQ15Sub").textContent = T.q15Sub;
+      document.getElementById("uiQ30Title").textContent = T.q30Title;
+      document.getElementById("uiQ30Sub").textContent = T.q30Sub;
+      document.getElementById("uiChaptersHead").textContent = T.chaptersHead;
+      document.getElementById("uiChaptersHint").textContent = T.chaptersHint;
+      document.getElementById("uiShowAnsTxt").textContent = T.showAnsTxt;
+      document.getElementById("uiNoteBtnTxt").textContent = T.noteBtnTxt;
+      document.getElementById("uiBotPrevTxt").textContent = T.botPrevTxt;
+      document.getElementById("uiBotNextTxt").textContent = T.botNextTxt;
+      document.getElementById("uiBotFinishTxt").textContent = T.botFinishTxt;
+      document.getElementById("uiExitModalTitle").textContent = T.exitModalTitle;
+      document.getElementById("uiBtnSaveExit").textContent = T.btnSaveExit;
+      document.getElementById("uiBtnClearExit").textContent = T.btnClearExit;
+      document.getElementById("uiBtnCancelExit").textContent = T.btnCancelExit;
+      document.getElementById("uiRepHeading").textContent = T.repHeading;
+      document.getElementById("uiRepThName").textContent = T.repThName;
+      document.getElementById("uiRepThClass").textContent = T.repThClass;
+      document.getElementById("uiRepThSchool").textContent = T.repThSchool;
+      document.getElementById("uiRepThMode").textContent = T.repThMode;
+      document.getElementById("uiRepLblScore").textContent = T.repLblScore;
+      document.getElementById("uiRepLblChoco").textContent = T.repLblChoco;
+      document.getElementById("uiRepLblPct").textContent = T.repLblPct;
+      document.getElementById("uiColQ").textContent = T.colQ;
+      document.getElementById("uiColYou").textContent = T.colYou;
+      document.getElementById("uiColCor").textContent = T.colCor;
+      document.getElementById("uiColSt").textContent = T.colSt;
+      document.getElementById("uiPrintTxt").textContent = T.printTxt;
+      document.getElementById("uiHomeBackTxt").textContent = T.homeBackTxt;
+
+      renderUnits();
+      checkSavedBanner();
+    }
+
+    function renderUnits() {
+      const grid = document.getElementById("unitsGrid");
+      grid.innerHTML = "";
+      UNITS.forEach((u) => {
+        const count = QUESTIONS.filter((q) => q.unit === u.id).length;
+        const btn = document.createElement("button");
+        btn.className = "unit-tile";
+        btn.onclick = () => startQuiz(u.id);
+        btn.innerHTML = `
+          <div>
+            <div style="font-weight:900; font-size:0.93rem;">${u.icon} ${u[lang]}</div>
+            <div style="font-size:0.78rem; color:var(--muted);">${count} ${UI_TEXT[lang].qWord}</div>
+          </div>
+          <span style="color:var(--gold); font-weight:900;">▶</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    /* VALIDATION & START */
+    function validateStudent() {
+      const name = document.getElementById("stuName").value.trim();
+      const school = document.getElementById("stuSchool").value.trim();
+      const err = document.getElementById("uiErrBanner");
+      if (!name || !school) {
+        err.textContent = UI_TEXT[lang].errMissing;
+        err.style.display = "block";
+        err.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      err.style.display = "none";
+      return true;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(type) {
+      if (!validateStudent()) return;
+      stopSpeech();
+
+      if (type === "all") {
+        sessionQs = [...QUESTIONS];
+        sessionLabel = lang === "ta" ? `முழு ${QUESTIONS.length} வினாக்கள்` : `All ${QUESTIONS.length} Questions`;
+      } else if (type === "quick15") {
+        sessionQs = shuffle(QUESTIONS).slice(0, 15);
+        sessionLabel = lang === "ta" ? "விரைவு சவால் (15)" : "Quick Challenge (15)";
+      } else if (type === "mega30") {
+        sessionQs = shuffle(QUESTIONS).slice(0, 30);
+        sessionLabel = lang === "ta" ? "மெகா சவால் (30)" : "Mega Challenge (30)";
+      } else {
+        const uObj = UNITS.find((u) => u.id === type);
+        sessionQs = QUESTIONS.filter((q) => q.unit === type);
+        sessionLabel = uObj ? uObj[lang] : type;
+      }
+
+      qIdx = 0;
+      answers = new Array(sessionQs.length).fill(null);
+      bookRevealed = new Array(sessionQs.length).fill(false);
+      noteOpen = false;
+      chocolates = 0;
+      document.getElementById("uiChocoChip").textContent = "🍫 0";
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("reportView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+
+      renderQuiz();
+      if (globalAutoRead) {
+        speakQuestionAndAnswer();
+      }
+    }
+
+    /* QUIZ RENDERING */
+    function renderQuiz() {
+      const T = UI_TEXT[lang];
+      const item = sessionQs[qIdx];
+      const uObj = UNITS.find((u) => u.id === item.unit);
+
+      const name = document.getElementById("stuName").value.trim();
+      const school = document.getElementById("stuSchool").value.trim();
+      const cls = document.getElementById("stuClass").value.trim() || "11th";
+      const sec = document.getElementById("stuSec").value.trim();
+      const clsTxt = sec ? `${cls}-${sec}` : cls;
+
+      let score = 0;
+      answers.forEach((a, i) => {
+        if (a === sessionQs[i].ans) score++;
+      });
+
+      document.getElementById("uiStuHeaderInfo").textContent = `${name} (${clsTxt}) • ${school}`;
+      document.getElementById("uiLiveScorePill").textContent = `${T.scoreLabel}: ${score} / ${sessionQs.length}`;
+
+      const curPad = String(qIdx + 1).padStart(2, "0");
+      const totPad = String(sessionQs.length).padStart(2, "0");
+      document.getElementById("uiQCounter").textContent = `${T.qCountLabel} ${curPad} / ${totPad}`;
+
+      const stageName = stage === "practice" ? T.practiceTag : T.bookTag;
+      document.getElementById("uiQMeta").textContent = `${uObj[lang]} • ${stageName}`;
+
+      const pct = ((qIdx + 1) / sessionQs.length) * 100;
+      document.getElementById("uiProgFill").style.width = `${pct}%`;
+
+      // Number strip
+      const strip = document.getElementById("uiNumStrip");
+      strip.innerHTML = "";
+      sessionQs.forEach((_, idx) => {
+        const b = document.createElement("button");
+        let cls = "num-circle";
+        if (idx === qIdx) cls += " current";
+        else if (answers[idx] === sessionQs[idx].ans) cls += " done-ok";
+        else if (answers[idx] !== null) cls += " done-no";
+        b.className = cls;
+        b.textContent = idx + 1;
+        b.onclick = () => {
+          stopSpeech();
+          noteOpen = false;
+          qIdx = idx;
+          renderQuiz();
+          if (globalAutoRead) speakQuestionAndAnswer();
+        };
+        strip.appendChild(b);
+      });
+
+      // Scroll active pill into view
+      const activePill = strip.children[qIdx];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      // Question text & Practice-mode question-only speaker icon
+      document.getElementById("uiQText").textContent = `${qIdx + 1}. ${item[lang].q}`;
+      const pracSpeaker = document.getElementById("uiPracticeSpeakerBtn");
+      pracSpeaker.classList.toggle("hidden", stage !== "practice");
+
+      // Options
+      const optKeys = lang === "ta" ? TAMIL_OPT_KEYS : ENG_OPT_KEYS;
+      const stack = document.getElementById("uiOptsStack");
+      stack.innerHTML = "";
+
+      const picked = answers[qIdx];
+      const isRevealed = bookRevealed[qIdx];
+      const locked = picked !== null || isRevealed;
+
+      item.opts[lang].forEach((optText, idx) => {
+        const row = document.createElement("div");
+        let rowCls = "opt-card";
+        if (locked) {
+          rowCls += " locked";
+          if (idx === item.ans) {
+            rowCls += " opt-correct";
+          } else if (idx === picked) {
+            rowCls += " opt-wrong";
+          }
+        }
+        row.className = rowCls;
+        row.onclick = () => chooseOption(idx);
+
+        row.innerHTML = `
+          <span class="opt-left">(${optKeys[idx]}) ${optText}</span>
+          <span class="opt-badge">${optKeys[idx]}</span>
+        `;
+        stack.appendChild(row);
+      });
+
+      // Book mode "Show Correct Answer" button
+      const showAnsBtn = document.getElementById("uiShowAnsBtn");
+      showAnsBtn.classList.toggle("hidden", stage !== "book");
+
+      // Note drawer
+      const drawer = document.getElementById("uiNoteDrawer");
+      drawer.textContent = `${T.hintPrefix}${item[lang].hint}\n\n${T.expPrefix}${item[lang].exp}`;
+      drawer.classList.toggle("open", noteOpen);
+
+      // Feedback strip
+      const fb = document.getElementById("uiFeedbackStrip");
+      const fbMsg = document.getElementById("uiFeedbackMsg");
+      const fbIcon = document.getElementById("uiFeedbackIcon");
+
+      if (picked !== null) {
+        if (picked === item.ans) {
+          fb.className = "feedback-strip show ok";
+          fbMsg.textContent = T.winMsg;
+          fbIcon.textContent = "🍫";
+        } else {
+          fb.className = "feedback-strip show bad";
+          fbMsg.textContent = T.loseMsg;
+          fbIcon.textContent = "✅";
+        }
+      } else if (isRevealed) {
+        fb.className = "feedback-strip show ok";
+        fbMsg.textContent = T.revealedMsg;
+        fbIcon.textContent = "💡";
+      } else {
+        fb.className = "feedback-strip";
+      }
+
+      // Prev / Next buttons state
+      document.getElementById("uiTopPrevBtn").disabled = qIdx === 0;
+      document.getElementById("uiBotPrevBtn").disabled = qIdx === 0;
+      document.getElementById("uiTopNextBtn").disabled = qIdx === sessionQs.length - 1;
+      document.getElementById("uiBotNextBtn").disabled = qIdx === sessionQs.length - 1;
+    }
+
+    function chooseOption(idx) {
+      if (answers[qIdx] !== null || bookRevealed[qIdx]) return;
+      answers[qIdx] = idx;
+
+      if (idx === sessionQs[qIdx].ans) {
+        chocolates++;
+        document.getElementById("uiChocoChip").textContent = `🍫 ${chocolates}`;
+        rainChocolates();
+      }
+      renderQuiz();
+    }
+
+    function revealBookAnswer() {
+      if (stage !== "book") return;
+      bookRevealed[qIdx] = true;
+      renderQuiz();
+    }
+
+    function toggleNoteDrawer() {
+      noteOpen = !noteOpen;
+      document.getElementById("uiNoteDrawer").classList.toggle("open", noteOpen);
+    }
+
+    function prevQ() {
+      if (qIdx > 0) {
+        stopSpeech();
+        noteOpen = false;
+        qIdx--;
+        renderQuiz();
+        if (globalAutoRead) speakQuestionAndAnswer();
+      }
+    }
+
+    function nextQ() {
+      if (qIdx < sessionQs.length - 1) {
+        stopSpeech();
+        noteOpen = false;
+        qIdx++;
+        renderQuiz();
+        if (globalAutoRead) speakQuestionAndAnswer();
+      }
+    }
+
+    function rainChocolates() {
+      const box = document.getElementById("chocoRain");
+      const items = ["🍫", "🍬", "🍫", "⭐"];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("div");
+        s.className = "choco-piece";
+        s.textContent = items[i % items.length];
+        s.style.left = `${Math.random() * 95}%`;
+        s.style.animationDelay = `${Math.random() * 0.3}s`;
+        box.appendChild(s);
+        setTimeout(() => s.remove(), 1900);
+      }
+    }
+
+    /* MENU / SAVE & EXIT FLOW (Matches Screenshot 2) */
+    function handleMenuClick() {
+      const quizVisible = !document.getElementById("quizView").classList.contains("hidden");
+      if (quizVisible) {
+        document.getElementById("exitModal").classList.add("open");
+      } else {
+        goHomeDirect();
+      }
+    }
+
+    function closeExitModal() {
+      document.getElementById("exitModal").classList.remove("open");
+    }
+
+    function saveAndExit() {
+      const payload = {
+        stuName: document.getElementById("stuName").value.trim(),
+        stuSchool: document.getElementById("stuSchool").value.trim(),
+        stuClass: document.getElementById("stuClass").value.trim(),
+        stuSec: document.getElementById("stuSec").value.trim(),
+        stage,
+        sessionLabel,
+        codes: sessionQs.map((q) => q.code),
+        qIdx,
+        answers,
+        bookRevealed,
+        chocolates
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      closeExitModal();
+      goHomeDirect();
+    }
+
+    function clearStudentDetails() {
+      document.getElementById("stuName").value = "";
+      document.getElementById("stuSchool").value = "";
+      document.getElementById("stuClass").value = "";
+      document.getElementById("stuSec").value = "";
+      document.getElementById("uiErrBanner").style.display = "none";
+      localStorage.removeItem(STORAGE_KEY);
+      checkSavedBanner();
+      document.getElementById("stuName").focus();
+    }
+
+    function clearAndExit() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("stuName").value = "";
+      document.getElementById("stuSchool").value = "";
+      document.getElementById("stuClass").value = "";
+      document.getElementById("stuSec").value = "";
+      sessionQs = [];
+      answers = [];
+      bookRevealed = [];
+      chocolates = 0;
+      document.getElementById("uiChocoChip").textContent = "🍫 0";
+      closeExitModal();
+      goHomeDirect();
+    }
+
+    function goHomeDirect() {
+      stopSpeech();
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("reportView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      checkSavedBanner();
+    }
+
+    function checkSavedBanner() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const box = document.getElementById("savedResumeBox");
+      if (!raw) {
+        box.classList.add("hidden");
+        return;
+      }
+      try {
+        const data = JSON.parse(raw);
+        if (data && Array.isArray(data.codes) && data.codes.length > 0) {
+          const answered = data.answers.filter((x) => x !== null).length;
+          document.getElementById("uiSavedMeta").textContent =
+            `${data.stuName} (${data.stuClass}) • ${data.sessionLabel} • ${answered}/${data.codes.length}`;
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
+      } catch (e) {
+        box.classList.add("hidden");
+      }
+    }
+
+    function resumeSavedSession() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        document.getElementById("stuName").value = data.stuName || "";
+        document.getElementById("stuSchool").value = data.stuSchool || "";
+        document.getElementById("stuClass").value = data.stuClass || "11th";
+        document.getElementById("stuSec").value = data.stuSec || "";
+        setStage(data.stage || "practice");
+        sessionLabel = data.sessionLabel || "";
+
+        sessionQs = data.codes
+          .map((c) => QUESTIONS.find((q) => q.code === c))
+          .filter(Boolean);
+
+        if (!sessionQs.length) return;
+        qIdx = Math.min(data.qIdx || 0, sessionQs.length - 1);
+        answers = data.answers || new Array(sessionQs.length).fill(null);
+        bookRevealed = data.bookRevealed || new Array(sessionQs.length).fill(false);
+        chocolates = data.chocolates || 0;
+        document.getElementById("uiChocoChip").textContent = `🍫 ${chocolates}`;
+
+        document.getElementById("homeView").classList.add("hidden");
+        document.getElementById("reportView").classList.add("hidden");
+        document.getElementById("quizView").classList.remove("hidden");
+        renderQuiz();
+        if (globalAutoRead) speakQuestionAndAnswer();
+      } catch (e) {}
+    }
+
+    function clearSavedSession() {
+      localStorage.removeItem(STORAGE_KEY);
+      checkSavedBanner();
+    }
+
+    /* REPORT VIEW */
+    function openReport() {
+      stopSpeech();
+      const T = UI_TEXT[lang];
+      const name = document.getElementById("stuName").value.trim() || "-";
+      const school = document.getElementById("stuSchool").value.trim() || "-";
+      const cls = document.getElementById("stuClass").value.trim() || "11th";
+      const sec = document.getElementById("stuSec").value.trim();
+
+      let score = 0;
+      const tbody = document.getElementById("uiRepTbody");
+      tbody.innerHTML = "";
+
+      sessionQs.forEach((item, idx) => {
+        const picked = answers[idx];
+        const isOk = picked === item.ans;
+        if (isOk) score++;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${item[lang].q}</td>
+          <td>${picked !== null ? item.opts[lang][picked] : T.unanswered}</td>
+          <td><strong>${item.opts[lang][item.ans]}</strong></td>
+          <td style="font-weight:800; color:${isOk ? "#22c55e" : "#ef4444"};">${isOk ? T.okTag : T.noTag}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const tot = sessionQs.length;
+      const pct = tot > 0 ? Math.round((score / tot) * 100) : 0;
+
+      document.getElementById("uiRepTimestamp").textContent = new Date().toLocaleString(lang === "ta" ? "ta-IN" : "en-IN");
+      document.getElementById("uiRepTdName").textContent = name;
+      document.getElementById("uiRepTdClass").textContent = sec ? `${cls} - ${sec}` : cls;
+      document.getElementById("uiRepTdSchool").textContent = school;
+      document.getElementById("uiRepTdMode").textContent = `${sessionLabel} (${stage === "practice" ? T.practiceTag : T.bookTag})`;
+      document.getElementById("uiRepScore").textContent = `${score} / ${tot}`;
+      document.getElementById("uiRepChoco").textContent = `${chocolates} 🍫`;
+      document.getElementById("uiRepPct").textContent = `${pct}%`;
+
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("reportView").classList.remove("hidden");
+    }
+
+    /* INIT */
+    window.addEventListener("pageshow", () => {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        document.getElementById("stuName").value = "";
+        document.getElementById("stuSchool").value = "KGBV THALAIVAIPETTAI";
+        document.getElementById("stuClass").value = "11th";
+        document.getElementById("stuSec").value = "";
+      }
+    });
+    applyTexts();
+    updateSpeakerIcon();
+  </script>
+</body>
+</html>
